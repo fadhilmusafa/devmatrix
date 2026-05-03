@@ -1,0 +1,184 @@
+openapi: 3.0.3
+info:
+  title: School Management API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+paths:
+  /api/register:
+    post:
+      summary: Register user
+      responses:
+        "201": { description: Registrasi berhasil }
+  /api/login:
+    post:
+      summary: Login user
+      responses:
+        "200": { description: Login berhasil }
+  /api/students:
+    get:
+      summary: List Student
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    post:
+      summary: Create Student
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Data berhasil dibuat }
+  /api/students/{id}:
+    get:
+      summary: Show Student
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    put:
+      summary: Update Student
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil diperbarui }
+    delete:
+      summary: Delete Student
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil dihapus }
+  /api/teachers:
+    get:
+      summary: List Teacher
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    post:
+      summary: Create Teacher
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Data berhasil dibuat }
+  /api/teachers/{id}:
+    get:
+      summary: Show Teacher
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    put:
+      summary: Update Teacher
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil diperbarui }
+    delete:
+      summary: Delete Teacher
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil dihapus }
+  /api/classes:
+    get:
+      summary: List SchoolClass
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    post:
+      summary: Create SchoolClass
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Data berhasil dibuat }
+  /api/classes/{id}:
+    get:
+      summary: Show SchoolClass
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    put:
+      summary: Update SchoolClass
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil diperbarui }
+    delete:
+      summary: Delete SchoolClass
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil dihapus }
+  /api/subjects:
+    get:
+      summary: List Subject
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    post:
+      summary: Create Subject
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Data berhasil dibuat }
+  /api/subjects/{id}:
+    get:
+      summary: Show Subject
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    put:
+      summary: Update Subject
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil diperbarui }
+    delete:
+      summary: Delete Subject
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil dihapus }
+  /api/grades:
+    get:
+      summary: List Grade
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    post:
+      summary: Create Grade
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Data berhasil dibuat }
+  /api/grades/{id}:
+    get:
+      summary: Show Grade
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    put:
+      summary: Update Grade
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil diperbarui }
+    delete:
+      summary: Delete Grade
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil dihapus }
+  /api/reports:
+    get:
+      summary: List Report
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    post:
+      summary: Create Report
+      security: [{ bearerAuth: [] }]
+      responses:
+        "201": { description: Data berhasil dibuat }
+  /api/reports/{id}:
+    get:
+      summary: Show Report
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Success }
+    put:
+      summary: Update Report
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil diperbarui }
+    delete:
+      summary: Delete Report
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200": { description: Data berhasil dihapus }

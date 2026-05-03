@@ -1,0 +1,83 @@
+[
+  {
+    "id": "GC-001",
+    "name": "Sekolah",
+    "app_name": "School Management API",
+    "prompt": "Buat backend API untuk aplikasi sekolah dengan admin, guru, wali kelas, siswa, kelas, mata pelajaran, nilai, dan rapor.",
+    "expected_roles": ["admin", "guru", "wali_kelas", "siswa"],
+    "expected_entities": ["students", "teachers", "classes", "subjects", "grades"]
+  },
+  {
+    "id": "GC-002",
+    "name": "POS",
+    "app_name": "POS API",
+    "prompt": "Buat backend API untuk POS sederhana. Role owner dan kasir. Entity produk, kategori, transaksi, item transaksi, pembayaran.",
+    "expected_roles": ["owner", "kasir"],
+    "expected_entities": ["products", "categories", "transactions", "transaction_items", "payments"]
+  },
+  {
+    "id": "GC-003",
+    "name": "Inventory",
+    "app_name": "Inventory API",
+    "prompt": "Buat backend API inventory gudang dengan admin dan staff untuk products, suppliers, stocks, dan stock movements.",
+    "expected_roles": ["admin", "staff"],
+    "expected_entities": ["products", "suppliers", "stocks", "stock_movements"]
+  },
+  {
+    "id": "GC-004",
+    "name": "Booking Lapangan",
+    "app_name": "Venue Booking API",
+    "prompt": "Buat backend API booking lapangan. Role admin dan customer. Entity venues, schedules, bookings, payments.",
+    "expected_roles": ["admin", "customer"],
+    "expected_entities": ["venues", "schedules", "bookings", "payments"]
+  },
+  {
+    "id": "GC-005",
+    "name": "E-commerce",
+    "app_name": "Ecommerce API",
+    "prompt": "Buat backend API e-commerce sederhana. Role admin, seller, buyer. Entity products, orders, order_items, carts, payments.",
+    "expected_roles": ["admin", "seller", "buyer"],
+    "expected_entities": ["products", "orders", "order_items", "carts", "payments"]
+  },
+  {
+    "id": "GC-006",
+    "name": "CRM",
+    "app_name": "CRM API",
+    "prompt": "Buat backend API CRM untuk admin dan sales dengan customers, leads, deals, dan follow ups.",
+    "expected_roles": ["admin", "sales"],
+    "expected_entities": ["customers", "leads", "deals", "follow_ups"]
+  },
+  {
+    "id": "GC-007",
+    "name": "Presensi",
+    "app_name": "Attendance API",
+    "prompt": "Buat backend API presensi karyawan. Role admin, karyawan, manager. Entity employees, attendances, leaves, departments.",
+    "expected_roles": ["admin", "karyawan", "manager"],
+    "expected_entities": ["employees", "attendances", "leaves", "departments"]
+  },
+  {
+    "id": "GC-008",
+    "name": "Blog multi-author",
+    "app_name": "Blog API",
+    "prompt": "Buat backend API blog multi author. Role admin, author, editor. Entity posts, categories, tags, comments.",
+    "expected_roles": ["admin", "author", "editor"],
+    "expected_entities": ["posts", "categories", "tags", "comments"]
+  },
+  {
+    "id": "GC-009",
+    "name": "Project management",
+    "app_name": "Project Management API",
+    "prompt": "Buat backend API project management untuk admin, pm, developer dengan projects, tasks, sprints, comments.",
+    "expected_roles": ["admin", "pm", "developer"],
+    "expected_entities": ["projects", "tasks", "sprints", "comments"]
+  },
+  {
+    "id": "GC-010",
+    "name": "Klinik",
+    "app_name": "Clinic API",
+    "prompt": "Buat backend API klinik. Role admin, dokter, pasien. Entity patients, doctors, appointments, medical records.",
+    "expected_roles": ["admin", "dokter", "pasien"],
+    "expected_entities": ["patients", "doctors", "appointments", "medical_records"]
+  }
+]
+

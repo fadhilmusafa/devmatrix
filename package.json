@@ -1,0 +1,15 @@
+{
+  "name": "devmatrix-local-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/tailwind.input.css -o ./assets/framework.css --minify",
+    "check:js": "node --check assets/app.js"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "latest",
+    "daisyui": "latest",
+    "tailwindcss": "latest"
+  }
+}

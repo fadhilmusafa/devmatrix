@@ -1,0 +1,2931 @@
+{
+    "users": [
+        {
+            "id": "3ee1f729-26aa-4e88-9f2d-214283fca618",
+            "name": "Demo DevMatrix",
+            "email": "demo@devmatrix.local",
+            "password_hash": "$2y$10$sh2AZRxh.mcGDDuL7cpnEOnhWW.PbG1BUIfS9yYbEqU7gXK2TtgUm",
+            "plan": "free",
+            "is_admin": true,
+            "status": "active",
+            "membership_status": "trial",
+            "billing_status": "trialing",
+            "trial_started_at": "2026-05-03T06:26:15+00:00",
+            "trial_ends_at": "2026-05-17T06:26:15+00:00",
+            "next_billing_at": null,
+            "created_at": "2026-05-03T06:26:15+00:00",
+            "updated_at": "2026-05-03T06:26:15+00:00"
+        },
+        {
+            "id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "name": "fadhil",
+            "email": "fadhilmsafa@gmail.com",
+            "password_hash": "$2y$10$wFjj61AVy2AdyG441ahJeuffTC97C4nNJ4GxZCfwGyz2CYTuCwwkC",
+            "plan": "free",
+            "is_admin": false,
+            "status": "active",
+            "membership_status": "trial",
+            "billing_status": "trialing",
+            "trial_started_at": "2026-05-03T06:33:09+00:00",
+            "trial_ends_at": "2026-05-17T06:33:09+00:00",
+            "next_billing_at": null,
+            "created_at": "2026-05-03T06:33:09+00:00",
+            "updated_at": "2026-05-03T06:33:09+00:00"
+        }
+    ],
+    "sessions": [
+        {
+            "id": "0eac3889-caff-46d9-9fae-cb7a970b463a",
+            "user_id": "3ee1f729-26aa-4e88-9f2d-214283fca618",
+            "token": "b44d9be1de37fb9bcd70b9f0c84434463f791b3c6b1feaf870928e00a71993d9",
+            "admin_verified": true,
+            "created_at": "2026-05-03T06:36:37+00:00",
+            "expires_at": "2026-06-02T06:36:37+00:00",
+            "auth_method": "password_plus_admin_code"
+        }
+    ],
+    "projects": [
+        {
+            "id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "name": "School Management API",
+            "description": "",
+            "framework": "laravel",
+            "database_type": "mysql",
+            "technology_options": {
+                "backend_framework": "laravel13",
+                "frontend_preset": "none",
+                "ui_preset": "tailwind_daisyui",
+                "auth_preset": "sanctum_token",
+                "docs_preset": "openapi_yaml",
+                "api_style": "rest_openapi",
+                "data_layer": "mysql",
+                "deployment_preset": "local_zip",
+                "ai_preset": "local_rules",
+                "include_admin_starter": true,
+                "include_api_tests": true,
+                "include_ui_builder": true,
+                "include_observability": true,
+                "include_queue": false,
+                "include_multi_tenant": false
+            },
+            "ui_blueprint": [],
+            "prompt": "Buat backend API Laravel untuk School Management API. Target pengguna: developer, founder, dan tim operasional. Role: admin, guru, wali_kelas, siswa, orang_tua. Entity utama: students, teachers, classes, subjects, grades, attendance_records, report_cards. Fitur: audit log, dashboard KPI, export data, filter pencarian, validasi request, rekap nilai, presensi, akses wali murid, rapor digital. Preferensi teknologi: frontend none, UI tailwind_daisyui, auth sanctum_token, docs openapi_yaml, API style rest_openapi, data layer mysql, deployment local_zip, AI preset local_rules. Tambahkan perhatian untuk keamanan, observability, UX builder, dan readiness soft release. Pastikan output tetap starter backend yang mudah dikembangkan developer.",
+            "status": "ready",
+            "created_at": "2026-05-03T06:33:53+00:00",
+            "updated_at": "2026-05-03T06:35:31+00:00"
+        }
+    ],
+    "project_schemas": [
+        {
+            "id": "1d6c8899-2d60-476a-a660-2f8a12d9d438",
+            "project_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "schema_json": {
+                "app_name": "School Management API",
+                "schema_version": "1.0",
+                "language": "id",
+                "framework": "laravel",
+                "database": "mysql",
+                "roles": [
+                    {
+                        "name": "admin",
+                        "description": "Mengelola seluruh data dan konfigurasi."
+                    },
+                    {
+                        "name": "guru",
+                        "description": "Mengelola data operasional sesuai tanggung jawab."
+                    },
+                    {
+                        "name": "wali_kelas",
+                        "description": "Mengakses data sesuai permission yang diberikan."
+                    },
+                    {
+                        "name": "siswa",
+                        "description": "Mengakses data sesuai permission yang diberikan."
+                    }
+                ],
+                "entities": [
+                    {
+                        "name": "students",
+                        "label": "Students",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "nis",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,nis"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            },
+                            {
+                                "name": "birth_date",
+                                "type": "date",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "date"
+                                ]
+                            },
+                            {
+                                "name": "class_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "teachers",
+                        "label": "Teachers",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "nip",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,nip"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            },
+                            {
+                                "name": "email",
+                                "type": "string",
+                                "required": false,
+                                "unique": true,
+                                "nullable": true,
+                                "max_length": 150,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:150",
+                                    "unique:table,email"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "classes",
+                        "label": "Classes",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 80,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:80",
+                                    "unique:table,name"
+                                ]
+                            },
+                            {
+                                "name": "level",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "subjects",
+                        "label": "Subjects",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "code",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,code"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "grades",
+                        "label": "Grades",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "score",
+                                "type": "decimal",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "numeric"
+                                ]
+                            },
+                            {
+                                "name": "semester",
+                                "type": "enum",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "in:ganjil,genap"
+                                ],
+                                "enum_values": [
+                                    "ganjil",
+                                    "genap"
+                                ]
+                            },
+                            {
+                                "name": "student_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            },
+                            {
+                                "name": "subject_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "reports",
+                        "label": "Reports",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "semester",
+                                "type": "enum",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "in:ganjil,genap"
+                                ],
+                                "enum_values": [
+                                    "ganjil",
+                                    "genap"
+                                ]
+                            },
+                            {
+                                "name": "notes",
+                                "type": "text",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "string"
+                                ]
+                            },
+                            {
+                                "name": "student_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "relationships": [
+                    {
+                        "name": "classes_students",
+                        "from": "classes",
+                        "to": "students",
+                        "type": "one-to-many",
+                        "foreign_key": "class_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "students_grades",
+                        "from": "students",
+                        "to": "grades",
+                        "type": "one-to-many",
+                        "foreign_key": "student_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "subjects_grades",
+                        "from": "subjects",
+                        "to": "grades",
+                        "type": "one-to-many",
+                        "foreign_key": "subject_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "students_reports",
+                        "from": "students",
+                        "to": "reports",
+                        "type": "one-to-many",
+                        "foreign_key": "student_id",
+                        "on_delete": "cascade"
+                    }
+                ],
+                "permissions": [
+                    {
+                        "role": "admin",
+                        "entity": "students",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "teachers",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "classes",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "subjects",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "grades",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "reports",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "students",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "teachers",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "classes",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "subjects",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "grades",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "reports",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "students",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "teachers",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "classes",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "subjects",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "grades",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "reports",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "students",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "teachers",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "classes",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "subjects",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "grades",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "reports",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    }
+                ],
+                "assumptions": [
+                    "Admin memiliki akses penuh.",
+                    "Nilai dan rapor memakai relasi ke siswa.",
+                    "Technology options: backend=laravel13, frontend=none, ui=tailwind_daisyui, auth=sanctum_token, docs=openapi_yaml, api=rest_openapi, data=mysql, deploy=local_zip, ai=local_rules.",
+                    "Generated project should include admin starter notes.",
+                    "Generated project should include API test skeletons.",
+                    "Generated project should include UI builder handoff notes.",
+                    "Generated project should include observability checklist.",
+                    "Generated project may stay synchronous for MVP.",
+                    "Generated project can stay single-tenant."
+                ],
+                "endpoints": [
+                    {
+                        "entity": "students",
+                        "base_path": "/api/students",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "teachers",
+                        "base_path": "/api/teachers",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "classes",
+                        "base_path": "/api/classes",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "subjects",
+                        "base_path": "/api/subjects",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "grades",
+                        "base_path": "/api/grades",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "reports",
+                        "base_path": "/api/reports",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    }
+                ]
+            },
+            "schema_version": "1.0",
+            "version_number": 1,
+            "source": "ai",
+            "warnings": [],
+            "created_at": "2026-05-03T06:33:53+00:00"
+        },
+        {
+            "id": "5f901029-cce1-4d53-bc08-6b9602c1e7fb",
+            "project_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "schema_json": {
+                "app_name": "School Management API",
+                "schema_version": "1.0",
+                "language": "id",
+                "framework": "laravel",
+                "database": "mysql",
+                "roles": [
+                    {
+                        "name": "admin",
+                        "description": "Mengelola seluruh data dan konfigurasi."
+                    },
+                    {
+                        "name": "guru",
+                        "description": "Mengelola data operasional sesuai tanggung jawab."
+                    },
+                    {
+                        "name": "wali_kelas",
+                        "description": "Mengakses data sesuai permission yang diberikan."
+                    },
+                    {
+                        "name": "siswa",
+                        "description": "Mengakses data sesuai permission yang diberikan."
+                    }
+                ],
+                "entities": [
+                    {
+                        "name": "students",
+                        "label": "Students",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "nis",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,nis"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            },
+                            {
+                                "name": "birth_date",
+                                "type": "date",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "date"
+                                ]
+                            },
+                            {
+                                "name": "class_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "teachers",
+                        "label": "Teachers",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "nip",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,nip"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            },
+                            {
+                                "name": "email",
+                                "type": "string",
+                                "required": false,
+                                "unique": true,
+                                "nullable": true,
+                                "max_length": 150,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:150",
+                                    "unique:table,email"
+                                ]
+                            },
+                            {
+                                "name": "classe_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "classes",
+                        "label": "Classes",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 80,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:80",
+                                    "unique:table,name"
+                                ]
+                            },
+                            {
+                                "name": "level",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "subjects",
+                        "label": "Subjects",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "code",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,code"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "grades",
+                        "label": "Grades",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "score",
+                                "type": "decimal",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "numeric"
+                                ]
+                            },
+                            {
+                                "name": "semester",
+                                "type": "enum",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "in:ganjil,genap"
+                                ],
+                                "enum_values": [
+                                    "ganjil",
+                                    "genap"
+                                ]
+                            },
+                            {
+                                "name": "student_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            },
+                            {
+                                "name": "subject_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "reports",
+                        "label": "Reports",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "semester",
+                                "type": "enum",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "in:ganjil,genap"
+                                ],
+                                "enum_values": [
+                                    "ganjil",
+                                    "genap"
+                                ]
+                            },
+                            {
+                                "name": "notes",
+                                "type": "text",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "string"
+                                ]
+                            },
+                            {
+                                "name": "student_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "relationships": [
+                    {
+                        "name": "classes_students",
+                        "from": "classes",
+                        "to": "students",
+                        "type": "one-to-many",
+                        "foreign_key": "class_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "students_grades",
+                        "from": "students",
+                        "to": "grades",
+                        "type": "one-to-many",
+                        "foreign_key": "student_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "subjects_grades",
+                        "from": "subjects",
+                        "to": "grades",
+                        "type": "one-to-many",
+                        "foreign_key": "subject_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "students_reports",
+                        "from": "students",
+                        "to": "reports",
+                        "type": "one-to-many",
+                        "foreign_key": "student_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "classes_teachers",
+                        "from": "classes",
+                        "to": "teachers",
+                        "type": "one-to-many",
+                        "foreign_key": "classe_id",
+                        "on_delete": "cascade"
+                    }
+                ],
+                "permissions": [
+                    {
+                        "role": "admin",
+                        "entity": "students",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "teachers",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "classes",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "subjects",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "grades",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "reports",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "students",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "teachers",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "classes",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "subjects",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "grades",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "reports",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "students",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "teachers",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "classes",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "subjects",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "grades",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "reports",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "students",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "teachers",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "classes",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "subjects",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "grades",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "reports",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    }
+                ],
+                "assumptions": [
+                    "Admin memiliki akses penuh.",
+                    "Nilai dan rapor memakai relasi ke siswa.",
+                    "Technology options: backend=laravel13, frontend=none, ui=tailwind_daisyui, auth=sanctum_token, docs=openapi_yaml, api=rest_openapi, data=mysql, deploy=local_zip, ai=local_rules.",
+                    "Generated project should include admin starter notes.",
+                    "Generated project should include API test skeletons.",
+                    "Generated project should include UI builder handoff notes.",
+                    "Generated project should include observability checklist.",
+                    "Generated project may stay synchronous for MVP.",
+                    "Generated project can stay single-tenant."
+                ],
+                "endpoints": [
+                    {
+                        "entity": "students",
+                        "base_path": "/api/students",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "teachers",
+                        "base_path": "/api/teachers",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "classes",
+                        "base_path": "/api/classes",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "subjects",
+                        "base_path": "/api/subjects",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "grades",
+                        "base_path": "/api/grades",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "reports",
+                        "base_path": "/api/reports",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    }
+                ]
+            },
+            "schema_version": "1.0",
+            "version_number": 2,
+            "source": "manual",
+            "change_note": "Menambah relasi visual classes ke teachers.",
+            "warnings": [],
+            "created_at": "2026-05-03T06:34:34+00:00"
+        },
+        {
+            "id": "277c1661-94b4-4e84-a5e7-12cd40506eee",
+            "project_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "schema_json": {
+                "app_name": "School Management API",
+                "schema_version": "1.0",
+                "language": "id",
+                "framework": "laravel",
+                "database": "mysql",
+                "roles": [
+                    {
+                        "name": "admin",
+                        "description": "Mengelola seluruh data dan konfigurasi."
+                    },
+                    {
+                        "name": "guru",
+                        "description": "Mengelola data operasional sesuai tanggung jawab."
+                    },
+                    {
+                        "name": "wali_kelas",
+                        "description": "Mengakses data sesuai permission yang diberikan."
+                    },
+                    {
+                        "name": "siswa",
+                        "description": "Mengakses data sesuai permission yang diberikan."
+                    }
+                ],
+                "entities": [
+                    {
+                        "name": "students",
+                        "label": "Students",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "nis",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,nis"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            },
+                            {
+                                "name": "birth_date",
+                                "type": "date",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "date"
+                                ]
+                            },
+                            {
+                                "name": "class_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "teachers",
+                        "label": "Teachers",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "nip",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,nip"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            },
+                            {
+                                "name": "email",
+                                "type": "string",
+                                "required": false,
+                                "unique": true,
+                                "nullable": true,
+                                "max_length": 150,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "string",
+                                    "max:150",
+                                    "unique:table,email"
+                                ]
+                            },
+                            {
+                                "name": "classe_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "classes",
+                        "label": "Classes",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 80,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:80",
+                                    "unique:table,name"
+                                ]
+                            },
+                            {
+                                "name": "level",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "subjects",
+                        "label": "Subjects",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "code",
+                                "type": "string",
+                                "required": true,
+                                "unique": true,
+                                "nullable": false,
+                                "max_length": 30,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:30",
+                                    "unique:table,code"
+                                ]
+                            },
+                            {
+                                "name": "name",
+                                "type": "string",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": 120,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "string",
+                                    "max:120"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "grades",
+                        "label": "Grades",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "score",
+                                "type": "decimal",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "numeric"
+                                ]
+                            },
+                            {
+                                "name": "semester",
+                                "type": "enum",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "in:ganjil,genap"
+                                ],
+                                "enum_values": [
+                                    "ganjil",
+                                    "genap"
+                                ]
+                            },
+                            {
+                                "name": "student_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            },
+                            {
+                                "name": "subject_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "name": "reports",
+                        "label": "Reports",
+                        "timestamps": true,
+                        "soft_deletes": false,
+                        "fields": [
+                            {
+                                "name": "semester",
+                                "type": "enum",
+                                "required": true,
+                                "unique": false,
+                                "nullable": false,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "required",
+                                    "in:ganjil,genap"
+                                ],
+                                "enum_values": [
+                                    "ganjil",
+                                    "genap"
+                                ]
+                            },
+                            {
+                                "name": "notes",
+                                "type": "text",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "string"
+                                ]
+                            },
+                            {
+                                "name": "student_id",
+                                "type": "foreignId",
+                                "required": false,
+                                "unique": false,
+                                "nullable": true,
+                                "max_length": null,
+                                "default": null,
+                                "validation_rules": [
+                                    "nullable",
+                                    "integer"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "relationships": [
+                    {
+                        "name": "classes_students",
+                        "from": "classes",
+                        "to": "students",
+                        "type": "one-to-many",
+                        "foreign_key": "class_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "students_grades",
+                        "from": "students",
+                        "to": "grades",
+                        "type": "one-to-many",
+                        "foreign_key": "student_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "subjects_grades",
+                        "from": "subjects",
+                        "to": "grades",
+                        "type": "one-to-many",
+                        "foreign_key": "subject_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "students_reports",
+                        "from": "students",
+                        "to": "reports",
+                        "type": "one-to-many",
+                        "foreign_key": "student_id",
+                        "on_delete": "cascade"
+                    },
+                    {
+                        "name": "classes_teachers",
+                        "from": "classes",
+                        "to": "teachers",
+                        "type": "one-to-many",
+                        "foreign_key": "classe_id",
+                        "on_delete": "cascade"
+                    }
+                ],
+                "permissions": [
+                    {
+                        "role": "admin",
+                        "entity": "students",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "teachers",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "classes",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "subjects",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "grades",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "admin",
+                        "entity": "reports",
+                        "actions": [
+                            "create",
+                            "read",
+                            "update",
+                            "delete"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "students",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "teachers",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "classes",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "subjects",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "grades",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "guru",
+                        "entity": "reports",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "students",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "teachers",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "classes",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "subjects",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "grades",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "wali_kelas",
+                        "entity": "reports",
+                        "actions": [
+                            "read",
+                            "update"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "students",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "teachers",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "classes",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "subjects",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "grades",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    },
+                    {
+                        "role": "siswa",
+                        "entity": "reports",
+                        "actions": [
+                            "create",
+                            "read"
+                        ]
+                    }
+                ],
+                "assumptions": [
+                    "Admin memiliki akses penuh.",
+                    "Nilai dan rapor memakai relasi ke siswa.",
+                    "Technology options: backend=laravel13, frontend=none, ui=tailwind_daisyui, auth=sanctum_token, docs=openapi_yaml, api=rest_openapi, data=mysql, deploy=local_zip, ai=local_rules.",
+                    "Generated project should include admin starter notes.",
+                    "Generated project should include API test skeletons.",
+                    "Generated project should include UI builder handoff notes.",
+                    "Generated project should include observability checklist.",
+                    "Generated project may stay synchronous for MVP.",
+                    "Generated project can stay single-tenant."
+                ],
+                "endpoints": [
+                    {
+                        "entity": "students",
+                        "base_path": "/api/students",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "teachers",
+                        "base_path": "/api/teachers",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "classes",
+                        "base_path": "/api/classes",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "subjects",
+                        "base_path": "/api/subjects",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "grades",
+                        "base_path": "/api/grades",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    },
+                    {
+                        "entity": "reports",
+                        "base_path": "/api/reports",
+                        "actions": [
+                            "index",
+                            "show",
+                            "store",
+                            "update",
+                            "destroy"
+                        ],
+                        "auth_required": true
+                    }
+                ]
+            },
+            "schema_version": "1.0",
+            "version_number": 3,
+            "source": "manual",
+            "change_note": "Manual edit dari schema editor.",
+            "warnings": [],
+            "created_at": "2026-05-03T06:35:22+00:00"
+        }
+    ],
+    "generations": [
+        {
+            "id": "5a8036b9-e11c-4bfb-986b-1678dea5413f",
+            "project_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "schema_id": "277c1661-94b4-4e84-a5e7-12cd40506eee",
+            "status": "done",
+            "progress": 100,
+            "current_step": "ZIP siap diunduh",
+            "zip_file_path": "C:\\xampp\\htdocs\\Dev Matrix\\app/../storage/generated/5a8036b9-e11c-4bfb-986b-1678dea5413f/school-management-api.zip",
+            "error_code": null,
+            "error_message": null,
+            "duration_ms": 257,
+            "generated_at": "2026-05-03T06:35:31+00:00",
+            "created_at": "2026-05-03T06:35:31+00:00",
+            "folder_path": "C:\\xampp\\htdocs\\Dev Matrix\\app/../storage/generated/5a8036b9-e11c-4bfb-986b-1678dea5413f/school-management-api",
+            "file_count": 82,
+            "tree": [
+                {
+                    "name": ".env.example",
+                    "type": "file",
+                    "size": 354
+                },
+                {
+                    "name": "README.md",
+                    "type": "file",
+                    "size": 722
+                },
+                {
+                    "name": "app",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "Http",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "Controllers",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": "Api",
+                                            "type": "directory",
+                                            "children": [
+                                                {
+                                                    "name": "AuthController.php",
+                                                    "type": "file",
+                                                    "size": 2108
+                                                },
+                                                {
+                                                    "name": "GradeController.php",
+                                                    "type": "file",
+                                                    "size": 1691
+                                                },
+                                                {
+                                                    "name": "ReportController.php",
+                                                    "type": "file",
+                                                    "size": 1716
+                                                },
+                                                {
+                                                    "name": "SchoolClassController.php",
+                                                    "type": "file",
+                                                    "size": 1841
+                                                },
+                                                {
+                                                    "name": "StudentController.php",
+                                                    "type": "file",
+                                                    "size": 1741
+                                                },
+                                                {
+                                                    "name": "SubjectController.php",
+                                                    "type": "file",
+                                                    "size": 1741
+                                                },
+                                                {
+                                                    "name": "TeacherController.php",
+                                                    "type": "file",
+                                                    "size": 1741
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "name": "Controller.php",
+                                            "type": "file",
+                                            "size": 76
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Middleware",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": "RoleMiddleware.php",
+                                            "type": "file",
+                                            "size": 480
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Requests",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": "StoreGradeRequest.php",
+                                            "type": "file",
+                                            "size": 575
+                                        },
+                                        {
+                                            "name": "StoreReportRequest.php",
+                                            "type": "file",
+                                            "size": 500
+                                        },
+                                        {
+                                            "name": "StoreSchoolClassRequest.php",
+                                            "type": "file",
+                                            "size": 487
+                                        },
+                                        {
+                                            "name": "StoreStudentRequest.php",
+                                            "type": "file",
+                                            "size": 627
+                                        },
+                                        {
+                                            "name": "StoreSubjectRequest.php",
+                                            "type": "file",
+                                            "size": 484
+                                        },
+                                        {
+                                            "name": "StoreTeacherRequest.php",
+                                            "type": "file",
+                                            "size": 679
+                                        },
+                                        {
+                                            "name": "UpdateGradeRequest.php",
+                                            "type": "file",
+                                            "size": 580
+                                        },
+                                        {
+                                            "name": "UpdateReportRequest.php",
+                                            "type": "file",
+                                            "size": 504
+                                        },
+                                        {
+                                            "name": "UpdateSchoolClassRequest.php",
+                                            "type": "file",
+                                            "size": 490
+                                        },
+                                        {
+                                            "name": "UpdateStudentRequest.php",
+                                            "type": "file",
+                                            "size": 632
+                                        },
+                                        {
+                                            "name": "UpdateSubjectRequest.php",
+                                            "type": "file",
+                                            "size": 487
+                                        },
+                                        {
+                                            "name": "UpdateTeacherRequest.php",
+                                            "type": "file",
+                                            "size": 684
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "Resources",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": "GradeResource.php",
+                                            "type": "file",
+                                            "size": 553
+                                        },
+                                        {
+                                            "name": "ReportResource.php",
+                                            "type": "file",
+                                            "size": 507
+                                        },
+                                        {
+                                            "name": "SchoolClassResource.php",
+                                            "type": "file",
+                                            "size": 457
+                                        },
+                                        {
+                                            "name": "StudentResource.php",
+                                            "type": "file",
+                                            "size": 539
+                                        },
+                                        {
+                                            "name": "SubjectResource.php",
+                                            "type": "file",
+                                            "size": 451
+                                        },
+                                        {
+                                            "name": "TeacherResource.php",
+                                            "type": "file",
+                                            "size": 531
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Models",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "Grade.php",
+                                    "type": "file",
+                                    "size": 708
+                                },
+                                {
+                                    "name": "Report.php",
+                                    "type": "file",
+                                    "size": 517
+                                },
+                                {
+                                    "name": "Role.php",
+                                    "type": "file",
+                                    "size": 319
+                                },
+                                {
+                                    "name": "SchoolClass.php",
+                                    "type": "file",
+                                    "size": 576
+                                },
+                                {
+                                    "name": "Student.php",
+                                    "type": "file",
+                                    "size": 784
+                                },
+                                {
+                                    "name": "Subject.php",
+                                    "type": "file",
+                                    "size": 457
+                                },
+                                {
+                                    "name": "Teacher.php",
+                                    "type": "file",
+                                    "size": 534
+                                },
+                                {
+                                    "name": "User.php",
+                                    "type": "file",
+                                    "size": 818
+                                }
+                            ]
+                        },
+                        {
+                            "name": "Providers",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "AppServiceProvider.php",
+                                    "type": "file",
+                                    "size": 243
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "artisan",
+                    "type": "file",
+                    "size": 311
+                },
+                {
+                    "name": "bootstrap",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "app.php",
+                            "type": "file",
+                            "size": 608
+                        },
+                        {
+                            "name": "cache",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": ".gitkeep",
+                                    "type": "file",
+                                    "size": 0
+                                }
+                            ]
+                        },
+                        {
+                            "name": "providers.php",
+                            "type": "file",
+                            "size": 63
+                        }
+                    ]
+                },
+                {
+                    "name": "composer.json",
+                    "type": "file",
+                    "size": 900
+                },
+                {
+                    "name": "config",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "app.php",
+                            "type": "file",
+                            "size": 374
+                        },
+                        {
+                            "name": "auth.php",
+                            "type": "file",
+                            "size": 653
+                        },
+                        {
+                            "name": "database.php",
+                            "type": "file",
+                            "size": 1652
+                        },
+                        {
+                            "name": "devmatrix.php",
+                            "type": "file",
+                            "size": 814
+                        },
+                        {
+                            "name": "sanctum.php",
+                            "type": "file",
+                            "size": 457
+                        }
+                    ]
+                },
+                {
+                    "name": "database",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "migrations",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "2026_01_01_000001_create_users_table.php",
+                                    "type": "file",
+                                    "size": 960
+                                },
+                                {
+                                    "name": "2026_01_01_000002_create_roles_table.php",
+                                    "type": "file",
+                                    "size": 543
+                                },
+                                {
+                                    "name": "2026_01_01_000003_add_role_id_to_users_table.php",
+                                    "type": "file",
+                                    "size": 570
+                                },
+                                {
+                                    "name": "2026_01_01_000004_create_personal_access_tokens_table.php",
+                                    "type": "file",
+                                    "size": 771
+                                },
+                                {
+                                    "name": "2026_01_01_000005_create_students_table.php",
+                                    "type": "file",
+                                    "size": 688
+                                },
+                                {
+                                    "name": "2026_01_01_000006_create_teachers_table.php",
+                                    "type": "file",
+                                    "size": 701
+                                },
+                                {
+                                    "name": "2026_01_01_000007_create_classes_table.php",
+                                    "type": "file",
+                                    "size": 537
+                                },
+                                {
+                                    "name": "2026_01_01_000008_create_subjects_table.php",
+                                    "type": "file",
+                                    "size": 539
+                                },
+                                {
+                                    "name": "2026_01_01_000009_create_grades_table.php",
+                                    "type": "file",
+                                    "size": 750
+                                },
+                                {
+                                    "name": "2026_01_01_000010_create_reports_table.php",
+                                    "type": "file",
+                                    "size": 653
+                                }
+                            ]
+                        },
+                        {
+                            "name": "seeders",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "DatabaseSeeder.php",
+                                    "type": "file",
+                                    "size": 1225
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "docs",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "openapi.yaml",
+                            "type": "file",
+                            "size": 4925
+                        },
+                        {
+                            "name": "technology-profile.md",
+                            "type": "file",
+                            "size": 850
+                        },
+                        {
+                            "name": "ui-blueprint.json",
+                            "type": "file",
+                            "size": 990
+                        }
+                    ]
+                },
+                {
+                    "name": "frontend",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "README.md",
+                            "type": "file",
+                            "size": 232
+                        },
+                        {
+                            "name": "index.html",
+                            "type": "file",
+                            "size": 72
+                        },
+                        {
+                            "name": "package.json",
+                            "type": "file",
+                            "size": 455
+                        },
+                        {
+                            "name": "src",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "App.jsx",
+                                    "type": "file",
+                                    "size": 2259
+                                },
+                                {
+                                    "name": "styles.css",
+                                    "type": "file",
+                                    "size": 2390
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "phpunit.xml",
+                    "type": "file",
+                    "size": 573
+                },
+                {
+                    "name": "public",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "index.php",
+                            "type": "file",
+                            "size": 285
+                        }
+                    ]
+                },
+                {
+                    "name": "routes",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "api.php",
+                            "type": "file",
+                            "size": 1340
+                        }
+                    ]
+                },
+                {
+                    "name": "storage",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "app",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": ".gitkeep",
+                                    "type": "file",
+                                    "size": 0
+                                }
+                            ]
+                        },
+                        {
+                            "name": "framework",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "cache",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": ".gitkeep",
+                                            "type": "file",
+                                            "size": 0
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "sessions",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": ".gitkeep",
+                                            "type": "file",
+                                            "size": 0
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "views",
+                                    "type": "directory",
+                                    "children": [
+                                        {
+                                            "name": ".gitkeep",
+                                            "type": "file",
+                                            "size": 0
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "name": "logs",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": ".gitkeep",
+                                    "type": "file",
+                                    "size": 0
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "tests",
+                    "type": "directory",
+                    "children": [
+                        {
+                            "name": "Feature",
+                            "type": "directory",
+                            "children": [
+                                {
+                                    "name": "GradeApiTest.php",
+                                    "type": "file",
+                                    "size": 229
+                                },
+                                {
+                                    "name": "ReportApiTest.php",
+                                    "type": "file",
+                                    "size": 231
+                                },
+                                {
+                                    "name": "SchoolClassApiTest.php",
+                                    "type": "file",
+                                    "size": 236
+                                },
+                                {
+                                    "name": "StudentApiTest.php",
+                                    "type": "file",
+                                    "size": 233
+                                },
+                                {
+                                    "name": "SubjectApiTest.php",
+                                    "type": "file",
+                                    "size": 233
+                                },
+                                {
+                                    "name": "TeacherApiTest.php",
+                                    "type": "file",
+                                    "size": 233
+                                }
+                            ]
+                        },
+                        {
+                            "name": "TestCase.php",
+                            "type": "file",
+                            "size": 141
+                        }
+                    ]
+                }
+            ],
+            "previews": {
+                "routes/api.php": "<?php\n\nuse App\\Http\\Controllers\\Api\\AuthController;\nuse App\\Http\\Controllers\\Api\\GradeController;\nuse App\\Http\\Controllers\\Api\\ReportController;\nuse App\\Http\\Controllers\\Api\\SchoolClassController;\nuse App\\Http\\Controllers\\Api\\StudentController;\nuse App\\Http\\Controllers\\Api\\SubjectController;\nuse App\\Http\\Controllers\\Api\\TeacherController;\nuse Illuminate\\Support\\Facades\\Route;\n\nRoute::post('register', [AuthController::class, 'register']);\nRoute::post('login', [AuthController::class, 'login']);\n\nRoute::middleware('auth:sanctum')->group(function (): void {\n    Route::post('logout', [AuthController::class, 'logout']);\n    Route::get('user', [AuthController::class, 'user']);\n    Route::apiResource('students', StudentController::class)->middleware('role:admin,guru,wali_kelas,siswa');\n    Route::apiResource('teachers', TeacherController::class)->middleware('role:admin,guru,wali_kelas,siswa');\n    Route::apiResource('classes', SchoolClassController::class)->middleware('role:admin,guru,wali_kelas,siswa');\n    Route::apiResource('subjects', SubjectController::class)->middleware('role:admin,guru,wali_kelas,siswa');\n    Route::apiResource('grades', GradeController::class)->middleware('role:admin,guru,wali_kelas,siswa');\n    Route::apiResource('reports', ReportController::class)->middleware('role:admin,guru,wali_kelas,siswa');\n});\n",
+                "docs/openapi.yaml": "openapi: 3.0.3\ninfo:\n  title: School Management API\n  version: 1.0.0\nservers:\n  - url: http://localhost:8000\ncomponents:\n  securitySchemes:\n    bearerAuth:\n      type: http\n      scheme: bearer\npaths:\n  /api/register:\n    post:\n      summary: Register user\n      responses:\n        \"201\": { description: Registrasi berhasil }\n  /api/login:\n    post:\n      summary: Login user\n      responses:\n        \"200\": { description: Login berhasil }\n  /api/students:\n    get:\n      summary: List Student\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    post:\n      summary: Create Student\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"201\": { description: Data berhasil dibuat }\n  /api/students/{id}:\n    get:\n      summary: Show Student\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    put:\n      summary: Update Student\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil diperbarui }\n    delete:\n      summary: Delete Student\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil dihapus }\n  /api/teachers:\n    get:\n      summary: List Teacher\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    post:\n      summary: Create Teacher\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"201\": { description: Data berhasil dibuat }\n  /api/teachers/{id}:\n    get:\n      summary: Show Teacher\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    put:\n      summary: Update Teacher\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil diperbarui }\n    delete:\n      summary: Delete Teacher\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil dihapus }\n  /api/classes:\n    get:\n      summary: List SchoolClass\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    post:\n      summary: Create SchoolClass\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"201\": { description: Data berhasil dibuat }\n  /api/classes/{id}:\n    get:\n      summary: Show SchoolClass\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    put:\n      summary: Update SchoolClass\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil diperbarui }\n    delete:\n      summary: Delete SchoolClass\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil dihapus }\n  /api/subjects:\n    get:\n      summary: List Subject\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    post:\n      summary: Create Subject\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"201\": { description: Data berhasil dibuat }\n  /api/subjects/{id}:\n    get:\n      summary: Show Subject\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    put:\n      summary: Update Subject\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil diperbarui }\n    delete:\n      summary: Delete Subject\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil dihapus }\n  /api/grades:\n    get:\n      summary: List Grade\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    post:\n      summary: Create Grade\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"201\": { description: Data berhasil dibuat }\n  /api/grades/{id}:\n    get:\n      summary: Show Grade\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    put:\n      summary: Update Grade\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil diperbarui }\n    delete:\n      summary: Delete Grade\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil dihapus }\n  /api/reports:\n    get:\n      summary: List Report\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    post:\n      summary: Create Report\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"201\": { description: Data berhasil dibuat }\n  /api/reports/{id}:\n    get:\n      summary: Show Report\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Success }\n    put:\n      summary: Update Report\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil diperbarui }\n    delete:\n      summary: Delete Report\n      security: [{ bearerAuth: [] }]\n      responses:\n        \"200\": { description: Data berhasil dihapus }\n",
+                "docs/technology-profile.md": "# Technology Profile\n\nGenerated from DevMatrix technology options.\n\n| Area | Selection |\n| --- | --- |\n| Backend | laravel13 |\n| Frontend preset | none |\n| UI preset | tailwind_daisyui |\n| Auth | sanctum_token |\n| Docs | openapi_yaml |\n| API style | rest_openapi |\n| Data layer | mysql |\n| Deployment | local_zip |\n| AI preset | local_rules |\n| Admin starter | included as implementation notes |\n| API tests | included |\n| UI builder | handoff notes included |\n| Observability | checklist included |\n| Queue | not required for MVP |\n| Tenancy | single tenant |\n\n## Integration notes\n- Keep Laravel as the source of truth for API contracts, validation, auth, and RBAC.\n- Use the frontend preset as a companion app or Blade starter, depending on the selected option.\n- Review generated migrations and relationship behavior before production deployment.",
+                "frontend/src/App.jsx": "import React from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { Boxes, Database, ShieldCheck, Wand2 } from 'lucide-react';\nimport './styles.css';\n\nconst components = [\n  { category: 'header', name: 'App topbar' },\n  { category: 'hero', name: 'Product hero' },\n  { category: 'dashboard', name: 'KPI cards' },\n  { category: 'table', name: 'Data table' },\n  { category: 'footer', name: 'Simple footer' },\n];\n\nconst entities = [\n  { name: 'students', label: 'Students' },\n  { name: 'teachers', label: 'Teachers' },\n  { name: 'classes', label: 'Classes' },\n  { name: 'subjects', label: 'Subjects' },\n  { name: 'grades', label: 'Grades' },\n  { name: 'reports', label: 'Reports' },\n];\n\nfunction App() {\n  return (\n    <main className=\"app-shell\">\n      <header className=\"topbar\">\n        <strong>School Management API</strong>\n        <nav>\n          <a href=\"#builder\">Builder</a>\n          <a href=\"#database\">Database</a>\n          <a href=\"#api\">API</a>\n        </nav>\n      </header>\n      <section className=\"hero\">\n        <span>Generated by DevMatrix</span>\n        <h1>Frontend dan backend starter siap dikembangkan.</h1>\n        <p>Blueprint UI, data model, API contract, dan teknologi sudah disiapkan dalam satu paket.</p>\n      </section>\n      <section id=\"builder\" className=\"grid\">\n        {components.map((item, index) => (\n          <article className=\"card\" key={item.name + '-' + index}>\n            <Wand2 size={20} />\n            <small>{item.category}</small>\n            <strong>{item.name}</strong>\n          </article>\n        ))}\n      </section>\n      <section id=\"database\" className=\"panel\">\n        <div><Database size={22} /><h2>Database model</h2></div>\n        <div className=\"entity-row\">\n          {entities.map((entity) => <span key={entity.name}>{entity.label}</span>)}\n        </div>\n      </section>\n      <section id=\"api\" className=\"panel split\">\n        <div><Boxes size={22} /><h2>API handoff</h2><p>Gunakan docs/openapi.yaml dari backend sebagai kontrak integrasi.</p></div>\n        <div><ShieldCheck size={22} /><h2>Security first</h2><p>Auth, RBAC, validation, dan audit log menjadi baseline.</p></div>\n      </section>\n    </main>\n  );\n}\n\ncreateRoot(document.getElementById('root')).render(<App />);",
+                "frontend/README.md": "# School Management API Frontend\n\nStarter frontend dibuat oleh DevMatrix UI Builder.\n\n## Jalankan\n1. npm install\n2. npm run dev\n3. set API base URL ke backend Laravel hasil generate\n\nPreset frontend: none\nUI preset: tailwind_daisyui",
+                "README.md": "# School Management API\n\nGenerated Laravel REST API starter by DevMatrix.\n\n## Technology profile\nlaravel13 / none / tailwind_daisyui / sanctum_token\n\nDetail pilihan teknologi tersedia di docs/technology-profile.md.\n\n## Setup lokal\n1. composer install\n2. cp .env.example .env\n3. php artisan key:generate\n4. set DB config\n5. php artisan migrate --seed\n6. php artisan serve\n7. buka docs/openapi.yaml dengan Swagger UI\n\n## Akun awal\n- Email: admin@example.com\n- Password: password123\n\n## Batasan MVP\nStarter ini berisi auth Sanctum, RBAC sederhana, migration, model, CRUD controller,\nrequest validation, resource response, route API, seeder, dan OpenAPI draft.\nReview business logic khusus tetap diperlukan sebelum production.",
+                "composer.json": "{\n    \"name\": \"devmatrix/school-management-api\",\n    \"description\": \"Generated Laravel REST API starter by DevMatrix.\",\n    \"type\": \"project\",\n    \"require\": {\n        \"php\": \"^8.3\",\n        \"laravel/framework\": \"^13.0\",\n        \"laravel/sanctum\": \"^4.0\"\n    },\n    \"require-dev\": {\n        \"fakerphp/faker\": \"^1.23\",\n        \"phpunit/phpunit\": \"^11.0\"\n    },\n    \"autoload\": {\n        \"psr-4\": {\n            \"App\\\\\": \"app/\",\n            \"Database\\\\Factories\\\\\": \"database/factories/\",\n            \"Database\\\\Seeders\\\\\": \"database/seeders/\"\n        }\n    },\n    \"autoload-dev\": {\n        \"psr-4\": {\n            \"Tests\\\\\": \"tests/\"\n        }\n    },\n    \"scripts\": {\n        \"post-autoload-dump\": [\n            \"Illuminate\\\\Foundation\\\\ComposerScripts::postAutoloadDump\",\n            \"@php artisan package:discover --ansi\"\n        ]\n    },\n    \"minimum-stability\": \"stable\",\n    \"prefer-stable\": true\n}"
+            }
+        }
+    ],
+    "usage_periods": [
+        {
+            "id": "d897183d-e9ba-47a7-9adc-0a539edfa28d",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "period_start": "2026-05-01",
+            "period_end": "2026-05-31",
+            "project_count": 1,
+            "ai_parse_count": 1,
+            "generation_count": 1,
+            "download_count": 0
+        },
+        {
+            "id": "6c98a9a3-24e0-4931-a3c1-ea92b0c7d641",
+            "user_id": "3ee1f729-26aa-4e88-9f2d-214283fca618",
+            "period_start": "2026-05-01",
+            "period_end": "2026-05-31",
+            "project_count": 0,
+            "ai_parse_count": 0,
+            "generation_count": 0,
+            "download_count": 0
+        }
+    ],
+    "ai_parse_logs": [
+        {
+            "id": "864d579b-41e2-4717-94e1-96254743f3b4",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "project_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "prompt_hash": "75235e06adbd4c942caabe80f694062c80c046090c9545215599100c08af2aa8",
+            "provider": "deterministic-template",
+            "model": "devmatrix-local-parser-v1",
+            "prompt_version": "v1",
+            "status": "success",
+            "error_code": null,
+            "latency_ms": 0,
+            "created_at": "2026-05-03T06:33:53+00:00"
+        }
+    ],
+    "download_logs": [],
+    "audit_events": [
+        {
+            "id": "e3f6d86a-60be-45b6-ba79-6b5506676395",
+            "user_id": null,
+            "event_name": "register_attempt",
+            "entity_type": "auth",
+            "entity_id": null,
+            "metadata": {
+                "email_hash": "ff03eeaab085e6b79fe5395e760a00b036a1e6d7c20d5ccf19c67f808d6c4062"
+            },
+            "created_at": "2026-05-03T06:33:09+00:00"
+        },
+        {
+            "id": "fc273c4d-dd89-408b-8670-f7eee05e4713",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "user_registered",
+            "entity_type": "user",
+            "entity_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "metadata": [],
+            "created_at": "2026-05-03T06:33:09+00:00"
+        },
+        {
+            "id": "0081ea11-9142-49ab-ac03-8bdbd4b916da",
+            "user_id": null,
+            "event_name": "ai_customize_attempt",
+            "entity_type": "ai",
+            "entity_id": null,
+            "metadata": [],
+            "created_at": "2026-05-03T06:33:49+00:00"
+        },
+        {
+            "id": "1a25c9ad-6f63-4c96-a6fd-137536f72598",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "project_created",
+            "entity_type": "project",
+            "entity_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "metadata": [],
+            "created_at": "2026-05-03T06:33:53+00:00"
+        },
+        {
+            "id": "275c28d7-fe29-489a-8f15-b0b01ab302b3",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "parse_attempt",
+            "entity_type": "project",
+            "entity_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "metadata": [],
+            "created_at": "2026-05-03T06:33:53+00:00"
+        },
+        {
+            "id": "6b018312-5d78-4e7f-843b-02e077abe2e4",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "prompt_parsed",
+            "entity_type": "project_schema",
+            "entity_id": "1d6c8899-2d60-476a-a660-2f8a12d9d438",
+            "metadata": {
+                "project_id": "9e6974fb-6ad4-4241-a563-62296693e567"
+            },
+            "created_at": "2026-05-03T06:33:53+00:00"
+        },
+        {
+            "id": "68b3a1c0-95a4-4780-b034-dd737980ce1d",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "schema_edited",
+            "entity_type": "project_schema",
+            "entity_id": "5f901029-cce1-4d53-bc08-6b9602c1e7fb",
+            "metadata": {
+                "project_id": "9e6974fb-6ad4-4241-a563-62296693e567"
+            },
+            "created_at": "2026-05-03T06:34:34+00:00"
+        },
+        {
+            "id": "74e82ac4-bc72-456d-b0fb-2eec58720b74",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "schema_edited",
+            "entity_type": "project_schema",
+            "entity_id": "277c1661-94b4-4e84-a5e7-12cd40506eee",
+            "metadata": {
+                "project_id": "9e6974fb-6ad4-4241-a563-62296693e567"
+            },
+            "created_at": "2026-05-03T06:35:22+00:00"
+        },
+        {
+            "id": "c948ba27-bb43-42c9-a714-f71947e3c1d3",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "generation_attempt",
+            "entity_type": "project",
+            "entity_id": "9e6974fb-6ad4-4241-a563-62296693e567",
+            "metadata": [],
+            "created_at": "2026-05-03T06:35:31+00:00"
+        },
+        {
+            "id": "bb4dccd9-784a-4d1a-b064-de5de10ec02e",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "generation_started",
+            "entity_type": "generation",
+            "entity_id": "5a8036b9-e11c-4bfb-986b-1678dea5413f",
+            "metadata": [],
+            "created_at": "2026-05-03T06:35:31+00:00"
+        },
+        {
+            "id": "a411722b-c6ae-491b-9c20-ffd3624c043e",
+            "user_id": "c4c2df4a-6ba3-4002-ad6c-18f976f1deb9",
+            "event_name": "generation_done",
+            "entity_type": "generation",
+            "entity_id": "5a8036b9-e11c-4bfb-986b-1678dea5413f",
+            "metadata": [],
+            "created_at": "2026-05-03T06:35:31+00:00"
+        },
+        {
+            "id": "7f709888-3b83-4604-8f94-66b16151cb77",
+            "user_id": "3ee1f729-26aa-4e88-9f2d-214283fca618",
+            "event_name": "admin_login_attempt",
+            "entity_type": "auth",
+            "entity_id": null,
+            "metadata": {
+                "email_hash": "c347897930d7fdcc492d29c997d527c35080a2d8145cfdd09189c7f77473cc58"
+            },
+            "created_at": "2026-05-03T06:36:37+00:00"
+        },
+        {
+            "id": "c508bf32-23ea-4467-a30c-17871ff0441e",
+            "user_id": "3ee1f729-26aa-4e88-9f2d-214283fca618",
+            "event_name": "admin_login_success",
+            "entity_type": "auth",
+            "entity_id": null,
+            "metadata": [],
+            "created_at": "2026-05-03T06:36:37+00:00"
+        }
+    ],
+    "feedback": [],
+    "payments": [],
+    "membership_plans": [
+        {
+            "id": "free",
+            "name": "Free Beta",
+            "monthly_price": 0,
+            "project_limit": 3,
+            "parse_limit": 5,
+            "generation_limit": 5,
+            "status": "active"
+        },
+        {
+            "id": "pro",
+            "name": "Pro",
+            "monthly_price": null,
+            "project_limit": 25,
+            "parse_limit": 100,
+            "generation_limit": 60,
+            "status": "research"
+        },
+        {
+            "id": "team",
+            "name": "Team",
+            "monthly_price": null,
+            "project_limit": 100,
+            "parse_limit": 500,
+            "generation_limit": 250,
+            "status": "roadmap"
+        }
+    ]
+}

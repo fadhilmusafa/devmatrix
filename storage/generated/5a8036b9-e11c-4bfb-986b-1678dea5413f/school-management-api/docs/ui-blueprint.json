@@ -1,0 +1,36 @@
+{
+    "app_name": "School Management API",
+    "generated_by": "DevMatrix UI Builder",
+    "components": [
+        {
+            "id": "header-default",
+            "category": "header",
+            "name": "App topbar",
+            "description": "Header utama aplikasi."
+        },
+        {
+            "id": "hero-default",
+            "category": "hero",
+            "name": "Product hero",
+            "description": "Hero produk dengan CTA."
+        },
+        {
+            "id": "dashboard-default",
+            "category": "dashboard",
+            "name": "KPI cards",
+            "description": "Ringkasan metrik utama."
+        },
+        {
+            "id": "table-default",
+            "category": "table",
+            "name": "Data table",
+            "description": "Tabel data CRUD."
+        },
+        {
+            "id": "footer-default",
+            "category": "footer",
+            "name": "Simple footer",
+            "description": "Footer ringan."
+        }
+    ]
+}

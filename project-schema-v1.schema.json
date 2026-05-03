@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://devmatrix.local/schemas/project-schema-v1.json",
+  "title": "DevMatrix ProjectSchema v1",
+  "type": "object",
+  "required": ["app_name", "schema_version", "roles", "entities", "relationships", "permissions"],
+  "properties": {
+    "app_name": { "type": "string", "minLength": 3 },
+    "schema_version": { "type": "string", "const": "1.0" },
+    "language": { "type": "string", "enum": ["id", "en"] },
+    "framework": { "type": "string", "enum": ["laravel"] },
+    "database": { "type": "string", "enum": ["mysql", "postgresql"] },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "description"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "fields"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "label": { "type": "string" },
+          "timestamps": { "type": "boolean", "default": true },
+          "soft_deletes": { "type": "boolean", "default": false },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type", "required", "unique"],
+              "properties": {
+                "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "type": { "type": "string", "enum": ["string", "text", "integer", "decimal", "boolean", "date", "datetime", "enum", "foreignId", "json"] },
+                "required": { "type": "boolean" },
+                "unique": { "type": "boolean" },
+                "nullable": { "type": "boolean" },
+                "max_length": { "type": ["integer", "null"], "minimum": 1 },
+                "default": {},
+                "enum_values": { "type": "array", "items": { "type": "string" } },
+                "validation_rules": { "type": "array", "items": { "type": "string" } }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type"],
+        "properties": {
+          "name": { "type": "string" },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "type": { "type": "string", "enum": ["one-to-one", "one-to-many", "many-to-many"] },
+          "foreign_key": { "type": "string" },
+          "on_delete": { "type": "string", "enum": ["cascade", "restrict", "set null", "no action"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "entity", "actions"],
+        "properties": {
+          "role": { "type": "string" },
+          "entity": { "type": "string" },
+          "actions": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["create", "read", "update", "delete"] },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "endpoints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity", "base_path", "actions", "auth_required"],
+        "properties": {
+          "entity": { "type": "string" },
+          "base_path": { "type": "string" },
+          "actions": { "type": "array", "items": { "type": "string" } },
+          "auth_required": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assumptions": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}

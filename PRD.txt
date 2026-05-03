@@ -1,0 +1,1143 @@
+# Product Requirements Document (PRD)
+
+# DevMatrix — AI Backend Generator & Developer Productivity Platform
+
+## 1. Ringkasan Produk
+
+**Nama Produk:** DevMatrix
+**Versi PRD:** v1.0
+**Fokus Rilis:** MVP Fase 1
+**Target Durasi MVP:** 3 bulan
+**Target Pengguna Awal:** Freelancer, solo developer, mahasiswa/bootcamp, software house kecil, dan startup early-stage
+
+DevMatrix adalah platform developer all-in-one yang membantu developer mempercepat proses pembuatan aplikasi, terutama pada bagian backend, deployment debugging, dan integrasi API eksternal. Dalam roadmap penuh, DevMatrix memiliki 3 modul utama:
+
+1. **Auto Backend Generator** — membuat backend dari input bahasa natural.
+2. **AI Deployment Debugger** — membaca error log deployment dan memberi solusi konkret.
+3. **Universal API Wrapper** — menyatukan berbagai API eksternal ke dalam format pemanggilan yang konsisten.
+
+Namun untuk MVP, produk akan difokuskan terlebih dahulu pada **Auto Backend Generator**, karena modul ini paling mudah divalidasi, paling konkret manfaatnya, dan paling cocok dijual kepada developer Indonesia yang sering mengulang pekerjaan backend dasar seperti auth, role, CRUD, database schema, migration, dan dokumentasi API.
+
+---
+
+## 2. Latar Belakang Masalah
+
+Banyak developer menghabiskan waktu berulang untuk membuat fondasi backend yang sebenarnya mirip di setiap proyek. Contohnya:
+
+* Membuat sistem autentikasi.
+* Membuat role dan permission.
+* Membuat struktur database.
+* Membuat CRUD API.
+* Membuat migration.
+* Membuat validasi request.
+* Membuat dokumentasi API.
+* Menyiapkan struktur project awal.
+
+Masalah ini sangat terasa pada freelancer, mahasiswa, bootcamp graduate, dan software house kecil yang sering membuat aplikasi dengan pola serupa: aplikasi sekolah, POS, inventory, e-commerce, CRM, booking, atau sistem internal perusahaan.
+
+DevMatrix ingin memotong waktu setup backend dari beberapa jam atau hari menjadi hitungan menit.
+
+---
+
+## 3. Visi Produk
+
+Menjadi platform produktivitas developer yang membantu developer Indonesia membangun backend, memahami error deployment, dan mengintegrasikan API lokal maupun global dengan lebih cepat, aman, dan konsisten.
+
+---
+
+## 4. Tujuan Produk
+
+### 4.1 Tujuan Jangka Pendek — MVP
+
+Membangun satu modul yang benar-benar berguna dan bisa dipakai oleh real user:
+
+**Auto Backend Generator untuk Laravel REST API.**
+
+MVP harus memungkinkan user menulis kebutuhan aplikasi dalam bahasa natural, lalu DevMatrix menghasilkan struktur backend Laravel yang bisa diunduh dan dijalankan.
+
+### 4.2 Tujuan Jangka Menengah
+
+Setelah MVP tervalidasi, DevMatrix menambahkan:
+
+* AI Deployment Debugger.
+* API Wrapper dasar untuk Midtrans dan RajaOngkir.
+* Freemium dan paid plan.
+* Error history dan knowledge base.
+
+### 4.3 Tujuan Jangka Panjang
+
+Menjadi platform developer ecosystem dengan:
+
+* API connector store.
+* Team workspace.
+* Marketplace connector.
+* White-label untuk software house.
+* CLI tool.
+* VS Code extension.
+* Enterprise plan.
+
+---
+
+## 5. Target Pengguna
+
+### 5.1 Primary User Persona
+
+#### Persona 1 — Freelancer Backend Developer
+
+**Profil:** Developer yang mengerjakan project client secara individu.
+**Masalah utama:** Banyak waktu habis untuk setup backend dasar.
+**Kebutuhan:** Generate backend cepat, bisa diedit, bisa langsung dipakai untuk project client.
+**Value DevMatrix:** Menghemat waktu setup dan meningkatkan margin project.
+
+#### Persona 2 — Mahasiswa / Bootcamp Graduate
+
+**Profil:** Sedang belajar membuat project portofolio atau tugas akhir.
+**Masalah utama:** Bingung menyusun backend yang rapi dan sesuai pola industri.
+**Kebutuhan:** Template backend yang benar, dokumentasi API otomatis, struktur project yang mudah dipahami.
+**Value DevMatrix:** Membantu belajar pattern backend yang lebih nyata.
+
+#### Persona 3 — Software House Kecil
+
+**Profil:** Tim kecil yang sering membuat sistem internal untuk client.
+**Masalah utama:** Banyak project punya fondasi yang mirip, tetapi tetap dibuat ulang manual.
+**Kebutuhan:** Standardisasi starter backend dan mempercepat delivery.
+**Value DevMatrix:** Menurunkan waktu setup dan menjaga konsistensi project.
+
+#### Persona 4 — Startup Early-Stage
+
+**Profil:** Founder atau tim kecil yang ingin membuat MVP cepat.
+**Masalah utama:** Butuh backend awal tanpa membangun tim besar.
+**Kebutuhan:** Backend siap pakai untuk validasi ide.
+**Value DevMatrix:** Mempercepat prototyping dan validasi pasar.
+
+---
+
+## 6. Problem Statement
+
+Developer sering mengulang pekerjaan backend dasar dari nol untuk setiap project. Proses ini memakan waktu, rawan inkonsistensi, dan sering menghambat developer untuk fokus pada fitur utama yang memberi nilai bisnis.
+
+DevMatrix menyelesaikan masalah ini dengan menghasilkan backend awal dari deskripsi natural language, lalu mengubahnya menjadi schema, auth, role-based API, CRUD, migration, dan dokumentasi API.
+
+---
+
+## 7. Product Positioning
+
+DevMatrix diposisikan sebagai:
+
+> AI backend starter kit untuk developer Indonesia yang ingin membuat backend Laravel lebih cepat, rapi, dan siap dikembangkan.
+
+Positioning awal tidak boleh terlalu luas sebagai “AI coding platform”, karena pasar tersebut sangat kompetitif. DevMatrix harus mulai dari niche yang jelas:
+
+* Laravel developer Indonesia.
+* Freelancer pembuat sistem internal.
+* Software house kecil.
+* Mahasiswa dan bootcamp.
+* Project CRUD-heavy seperti sekolah, inventory, POS, booking, CRM, e-commerce sederhana.
+
+---
+
+## 8. Scope MVP
+
+### 8.1 In Scope
+
+MVP hanya berfokus pada **Auto Backend Generator Laravel**.
+
+Fitur yang masuk MVP:
+
+1. User registration dan login ke platform.
+2. Dashboard project.
+3. Input kebutuhan aplikasi dalam bahasa natural.
+4. AI parsing kebutuhan menjadi entitas, relasi, role, dan permission.
+5. Preview hasil schema.
+6. Edit entity, field, tipe data, dan relasi.
+7. Generate Laravel REST API.
+8. Generate auth system dasar.
+9. Generate role-based access control dasar.
+10. Generate CRUD controller, model, migration, route, request validation, dan resource response.
+11. Generate dokumentasi Swagger/OpenAPI.
+12. Export project sebagai file `.zip`.
+13. Simpan project dan riwayat generation.
+14. Free tier limit: maksimal 3 project.
+
+### 8.2 Out of Scope untuk MVP
+
+Fitur berikut tidak dibangun pada MVP:
+
+1. AI Deployment Debugger.
+2. Universal API Wrapper.
+3. Connector Midtrans, RajaOngkir, WhatsApp, Xendit.
+4. One-click deploy.
+5. Team workspace.
+6. Marketplace connector.
+7. Billing subscription.
+8. VS Code extension.
+9. CLI tool.
+10. White-label.
+11. Multi-framework export selain Laravel.
+12. Full visual ERD drag-and-drop kompleks.
+
+Fitur-fitur tersebut dapat masuk fase berikutnya setelah MVP berhasil divalidasi.
+
+---
+
+## 9. User Journey MVP
+
+### 9.1 Journey Utama
+
+1. User membuka landing page DevMatrix.
+2. User mendaftar atau login.
+3. User membuat project baru.
+4. User mengisi deskripsi aplikasi, misalnya:
+
+   > “Buat backend aplikasi sekolah dengan role admin, guru, wali kelas, dan siswa. Admin mengelola data master, guru menginput nilai, wali kelas mengelola siswa di kelasnya.”
+5. AI memproses input.
+6. Sistem menampilkan hasil parsing:
+
+   * Role.
+   * Entity.
+   * Relasi database.
+   * Endpoint API.
+   * Permission.
+7. User bisa mengedit hasil parsing.
+8. User klik **Generate Backend**.
+9. Sistem menghasilkan project Laravel.
+10. User melihat preview struktur file dan dokumentasi API.
+11. User mengunduh project dalam format `.zip`.
+12. User menjalankan project secara lokal.
+
+### 9.2 Journey Alternatif — Edit Sebelum Generate
+
+1. User membuat project.
+2. AI menghasilkan schema awal.
+3. User melihat ada field yang kurang.
+4. User menambahkan field secara manual.
+5. User memperbaiki relasi.
+6. User generate ulang backend.
+
+### 9.3 Journey Alternatif — Regenerate
+
+1. User membuka project lama.
+2. User mengubah prompt atau schema.
+3. User klik regenerate.
+4. Sistem menyimpan versi generation sebelumnya.
+5. User dapat membandingkan hasil lama dan baru.
+
+---
+
+## 10. Functional Requirements
+
+## 10.1 Account & Authentication
+
+### FR-001 — Register User
+
+User dapat membuat akun menggunakan email, password, dan nama.
+
+**Acceptance Criteria:**
+
+* User dapat mendaftar dengan email valid.
+* Password minimal 8 karakter.
+* Sistem menolak email yang sudah terdaftar.
+* Setelah register, user masuk ke dashboard.
+
+### FR-002 — Login User
+
+User dapat login menggunakan email dan password.
+
+**Acceptance Criteria:**
+
+* User dapat login dengan kredensial valid.
+* Sistem menampilkan pesan error untuk email/password salah.
+* Session user tetap aktif setelah refresh browser.
+
+### FR-003 — Logout User
+
+User dapat logout dari aplikasi.
+
+**Acceptance Criteria:**
+
+* Session user dihapus.
+* User diarahkan ke landing page atau halaman login.
+
+---
+
+## 10.2 Project Management
+
+### FR-004 — Create Project
+
+User dapat membuat project baru.
+
+**Field minimal:**
+
+* Nama project.
+* Deskripsi singkat.
+* Framework target: Laravel.
+* Database target: MySQL atau PostgreSQL.
+
+**Acceptance Criteria:**
+
+* User dapat membuat project baru.
+* Free user maksimal memiliki 3 project.
+* Project tersimpan di dashboard.
+
+### FR-005 — View Project List
+
+User dapat melihat daftar project yang pernah dibuat.
+
+**Acceptance Criteria:**
+
+* Dashboard menampilkan nama project, tanggal dibuat, status generation, dan tombol aksi.
+* User hanya melihat project miliknya sendiri.
+
+### FR-006 — Open Project Detail
+
+User dapat membuka detail project.
+
+**Acceptance Criteria:**
+
+* Sistem menampilkan prompt awal.
+* Sistem menampilkan schema hasil parsing.
+* Sistem menampilkan daftar generation history.
+
+### FR-007 — Delete Project
+
+User dapat menghapus project.
+
+**Acceptance Criteria:**
+
+* Sistem meminta konfirmasi sebelum menghapus.
+* Project yang dihapus tidak muncul lagi di dashboard.
+
+---
+
+## 10.3 Natural Language Input
+
+### FR-008 — Input Requirement Prompt
+
+User dapat menulis kebutuhan aplikasi dalam bahasa Indonesia atau Inggris.
+
+**Acceptance Criteria:**
+
+* Textarea menerima input minimal 30 karakter.
+* Sistem memberi contoh prompt.
+* Sistem menolak prompt kosong atau terlalu pendek.
+
+### FR-009 — Prompt Template
+
+Sistem menyediakan beberapa template prompt untuk membantu user.
+
+**Contoh template:**
+
+* Aplikasi sekolah.
+* POS sederhana.
+* Inventory barang.
+* Booking lapangan.
+* E-commerce sederhana.
+* CRM sederhana.
+
+**Acceptance Criteria:**
+
+* User dapat memilih template.
+* Template otomatis mengisi textarea.
+* User tetap bisa mengedit template sebelum diproses.
+
+---
+
+## 10.4 AI Parsing Engine
+
+### FR-010 — Parse Requirement
+
+Sistem menggunakan AI untuk mengubah prompt user menjadi struktur data aplikasi.
+
+**Output minimal:**
+
+* App name.
+* Roles.
+* Entities.
+* Fields.
+* Data types.
+* Relationships.
+* Permissions.
+* API endpoints.
+
+**Acceptance Criteria:**
+
+* Output AI harus dalam format JSON valid.
+* Sistem melakukan validasi schema JSON.
+* Jika output AI gagal, sistem meminta retry otomatis.
+* Jika tetap gagal, user mendapat pesan error yang jelas.
+
+### FR-011 — Role Detection
+
+Sistem mendeteksi role dari prompt user.
+
+**Acceptance Criteria:**
+
+* Sistem dapat mendeteksi role seperti admin, user, guru, siswa, owner, kasir, manager.
+* User dapat menambah, mengedit, dan menghapus role.
+
+### FR-012 — Entity Detection
+
+Sistem mendeteksi entity database dari prompt user.
+
+**Acceptance Criteria:**
+
+* Sistem dapat menghasilkan entity seperti users, products, orders, categories, students, classes, payments.
+* Tiap entity memiliki field minimal.
+* User dapat mengedit entity sebelum generate backend.
+
+### FR-013 — Relationship Detection
+
+Sistem mendeteksi relasi antar entity.
+
+**Acceptance Criteria:**
+
+* Sistem mendukung relasi one-to-one, one-to-many, many-to-many.
+* User dapat mengedit relasi.
+* Sistem memberi warning jika relasi tidak valid.
+
+### FR-014 — Permission Detection
+
+Sistem menghasilkan permission dasar berdasarkan role dan entity.
+
+**Acceptance Criteria:**
+
+* Sistem menghasilkan permission CRUD per role.
+* User dapat mengubah permission sebelum generate.
+* Permission akan diterjemahkan menjadi middleware atau policy di Laravel.
+
+---
+
+## 10.5 Schema Preview & Editor
+
+### FR-015 — Schema Preview
+
+User dapat melihat hasil parsing AI dalam bentuk tabel atau card.
+
+**Acceptance Criteria:**
+
+* Terdapat daftar role.
+* Terdapat daftar entity.
+* Terdapat field dan tipe data.
+* Terdapat relasi antar entity.
+
+### FR-016 — Edit Entity
+
+User dapat mengedit entity.
+
+**Acceptance Criteria:**
+
+* User dapat mengubah nama entity.
+* User dapat menambah field.
+* User dapat menghapus field.
+* User dapat mengubah tipe data field.
+
+### FR-017 — Edit Relationship
+
+User dapat mengedit relasi.
+
+**Acceptance Criteria:**
+
+* User dapat memilih source entity dan target entity.
+* User dapat memilih tipe relasi.
+* Sistem menolak relasi yang tidak valid.
+
+### FR-018 — Edit Permission
+
+User dapat mengedit permission role.
+
+**Acceptance Criteria:**
+
+* User dapat memilih role.
+* User dapat mengaktifkan/mematikan create, read, update, delete untuk setiap entity.
+* Perubahan permission tersimpan sebelum generate.
+
+---
+
+## 10.6 Code Generation
+
+### FR-019 — Generate Laravel Project
+
+Sistem menghasilkan project Laravel REST API berdasarkan schema final.
+
+**Output minimal:**
+
+* Laravel project structure.
+* `.env.example`.
+* Composer configuration.
+* Model.
+* Migration.
+* Controller.
+* Route API.
+* Form request validation.
+* API resource response.
+* Seeder dasar jika relevan.
+
+**Acceptance Criteria:**
+
+* Project hasil generate dapat diunduh sebagai `.zip`.
+* Project dapat dijalankan secara lokal setelah `composer install`, setup `.env`, dan migration.
+* Struktur file mengikuti standar Laravel.
+
+### FR-020 — Generate Auth System
+
+Sistem menghasilkan auth system dasar.
+
+**Fitur auth minimal:**
+
+* Register.
+* Login.
+* Logout.
+* Get current user.
+* Token-based authentication.
+
+**Acceptance Criteria:**
+
+* Endpoint auth tersedia.
+* Route yang dilindungi memerlukan token.
+* User memiliki role.
+
+### FR-021 — Generate Role-Based Access Control
+
+Sistem menghasilkan role-based access control sederhana.
+
+**Acceptance Criteria:**
+
+* Role tersimpan di database.
+* Middleware role tersedia.
+* Endpoint tertentu hanya dapat diakses role tertentu.
+
+### FR-022 — Generate CRUD API
+
+Sistem menghasilkan CRUD API untuk entity yang dipilih.
+
+**Acceptance Criteria:**
+
+* Tiap entity memiliki endpoint index, show, store, update, delete.
+* Store dan update menggunakan request validation.
+* Response menggunakan format JSON konsisten.
+
+### FR-023 — Generate Migration
+
+Sistem menghasilkan migration database.
+
+**Acceptance Criteria:**
+
+* Tipe data field diterjemahkan ke tipe data Laravel migration.
+* Foreign key dibuat untuk relasi.
+* Migration dapat dijalankan tanpa error.
+
+### FR-024 — Generate Seeder Dasar
+
+Sistem menghasilkan seeder dasar untuk role dan admin user.
+
+**Acceptance Criteria:**
+
+* Seeder membuat role default.
+* Seeder dapat membuat admin default berdasarkan konfigurasi.
+
+---
+
+## 10.7 API Documentation
+
+### FR-025 — Generate OpenAPI Documentation
+
+Sistem menghasilkan dokumentasi API otomatis.
+
+**Acceptance Criteria:**
+
+* Dokumentasi mencakup endpoint auth dan CRUD.
+* Dokumentasi mencakup request body.
+* Dokumentasi mencakup response example.
+* Dokumentasi dapat dibuka melalui Swagger UI atau file OpenAPI JSON/YAML.
+
+---
+
+## 10.8 Export & Download
+
+### FR-026 — Download ZIP
+
+User dapat mengunduh hasil generate sebagai file `.zip`.
+
+**Acceptance Criteria:**
+
+* File zip berisi project Laravel lengkap.
+* Nama file mengikuti nama project.
+* Sistem mencatat waktu download.
+
+### FR-027 — Preview Generated Files
+
+User dapat melihat struktur file sebelum download.
+
+**Acceptance Criteria:**
+
+* Sistem menampilkan file tree.
+* User dapat membuka preview file utama seperti route, controller, model, migration.
+
+---
+
+## 10.9 Generation History
+
+### FR-028 — Save Generation History
+
+Setiap proses generate disimpan sebagai history.
+
+**Acceptance Criteria:**
+
+* User dapat melihat timestamp generation.
+* User dapat melihat prompt yang dipakai.
+* User dapat mengunduh ulang hasil generate terakhir.
+
+### FR-029 — Regenerate Project
+
+User dapat melakukan regenerate berdasarkan perubahan schema.
+
+**Acceptance Criteria:**
+
+* Sistem membuat generation baru.
+* Generation lama tidak langsung terhapus.
+* User dapat membandingkan ringkasan perubahan.
+
+---
+
+## 11. Non-Functional Requirements
+
+### 11.1 Performance
+
+* Parsing AI maksimal 30 detik untuk prompt normal.
+* Generate project maksimal 60 detik untuk project kecil hingga menengah.
+* Dashboard project terbuka dalam waktu kurang dari 3 detik pada koneksi normal.
+
+### 11.2 Reliability
+
+* Sistem harus menyimpan progress generation agar tidak hilang jika proses gagal.
+* Jika AI gagal menghasilkan JSON valid, sistem melakukan retry otomatis maksimal 2 kali.
+* Jika generation gagal, sistem menampilkan error yang jelas dan bisa ditindaklanjuti.
+
+### 11.3 Security
+
+* Password harus di-hash.
+* Token API atau credential user tidak boleh terekspos di frontend.
+* Project user harus terisolasi berdasarkan user ID.
+* Generated code tidak boleh menyertakan credential asli.
+* Rate limit diterapkan pada endpoint AI generation.
+
+### 11.4 Scalability
+
+* Sistem harus memisahkan proses generation ke background job.
+* Template generator harus modular agar framework lain bisa ditambahkan di masa depan.
+* Struktur AI parser harus mendukung versi prompt dan versi output schema.
+
+### 11.5 Usability
+
+* User baru harus bisa membuat project pertama tanpa membaca dokumentasi panjang.
+* Harus tersedia contoh prompt.
+* Error message harus menggunakan bahasa yang mudah dipahami.
+* UI harus memandu user dari prompt → preview → edit → generate → download.
+
+---
+
+## 12. Data Model Awal
+
+### 12.1 Users
+
+* id
+* name
+* email
+* password_hash
+* plan
+* created_at
+* updated_at
+
+### 12.2 Projects
+
+* id
+* user_id
+* name
+* description
+* framework
+* database_type
+* prompt
+* status
+* created_at
+* updated_at
+
+### 12.3 Project Schemas
+
+* id
+* project_id
+* schema_json
+* version
+* created_at
+* updated_at
+
+### 12.4 Generations
+
+* id
+* project_id
+* schema_id
+* status
+* zip_file_path
+* error_message
+* generated_at
+
+### 12.5 Usage Limits
+
+* id
+* user_id
+* project_count
+* generation_count
+* ai_parse_count
+* period_start
+* period_end
+
+---
+
+## 13. AI Output Schema Draft
+
+Contoh struktur JSON hasil AI parsing:
+
+```json
+{
+  "app_name": "School Management API",
+  "roles": [
+    {
+      "name": "admin",
+      "description": "Mengelola seluruh data sistem"
+    },
+    {
+      "name": "teacher",
+      "description": "Mengelola nilai untuk mata pelajaran yang diampu"
+    }
+  ],
+  "entities": [
+    {
+      "name": "students",
+      "fields": [
+        { "name": "name", "type": "string", "required": true },
+        { "name": "nis", "type": "string", "required": true, "unique": true },
+        { "name": "class_id", "type": "foreignId", "references": "classes" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "classes",
+      "to": "students",
+      "type": "one-to-many"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "admin",
+      "entity": "students",
+      "actions": ["create", "read", "update", "delete"]
+    },
+    {
+      "role": "teacher",
+      "entity": "students",
+      "actions": ["read"]
+    }
+  ]
+}
+```
+
+---
+
+## 14. UX Requirements
+
+### 14.1 Halaman Landing Page
+
+Tujuan halaman ini adalah menjelaskan value proposition dan mengarahkan user untuk mencoba membuat backend pertama.
+
+**Konten minimal:**
+
+* Headline: “Generate backend Laravel dari deskripsi aplikasi.”
+* Subheadline: “Auth, role, CRUD, migration, dan dokumentasi API siap dalam menit.”
+* CTA: “Coba Generate Backend.”
+* Contoh prompt.
+* Contoh output.
+* Target pengguna.
+
+### 14.2 Dashboard
+
+Dashboard menampilkan daftar project user.
+
+**Elemen minimal:**
+
+* Tombol create project.
+* Project list.
+* Status project.
+* Usage limit free tier.
+
+### 14.3 Create Project Page
+
+Halaman untuk membuat project baru.
+
+**Elemen minimal:**
+
+* Nama project.
+* Framework target.
+* Database target.
+* Prompt input.
+* Template prompt.
+* Tombol parse requirement.
+
+### 14.4 Schema Review Page
+
+Halaman untuk meninjau dan mengedit hasil AI.
+
+**Elemen minimal:**
+
+* Role list.
+* Entity list.
+* Field editor.
+* Relationship editor.
+* Permission matrix.
+* Tombol generate backend.
+
+### 14.5 Generation Result Page
+
+Halaman setelah backend berhasil dibuat.
+
+**Elemen minimal:**
+
+* Status success/failure.
+* File tree preview.
+* Tombol download zip.
+* Link dokumentasi API.
+* Instruksi cara menjalankan project.
+
+---
+
+## 15. Success Metrics
+
+### 15.1 MVP Validation Metrics
+
+* 100 user terdaftar dalam 3 bulan pertama.
+* 50 project berhasil dibuat.
+* 30 project berhasil diunduh.
+* Minimal 20 feedback nyata dari beta user.
+* Minimal 40% user yang membuat project berhasil sampai tahap download.
+
+### 15.2 Product Quality Metrics
+
+* 80% generated project dapat dijalankan tanpa error besar.
+* AI parsing menghasilkan schema valid pada minimal 85% percobaan.
+* Rata-rata waktu generate kurang dari 60 detik.
+* Error generation kurang dari 10%.
+
+### 15.3 Business Metrics Awal
+
+* 10 calon paying users teridentifikasi sebelum Fase 2.
+* 5 software house/freelancer bersedia mencoba versi beta.
+* 3 user bersedia membayar untuk versi Pro setelah fitur limit diterapkan.
+
+---
+
+## 16. Pricing Awal
+
+Untuk MVP, monetisasi belum harus aktif. Namun struktur limit harus disiapkan sejak awal.
+
+### Free Plan
+
+* Maksimal 3 project.
+* Maksimal 5 generation per bulan.
+* Export Laravel.
+* Swagger/OpenAPI basic.
+
+### Pro Plan — Rencana Fase 2
+
+Estimasi harga: Rp 99.000–199.000/bulan.
+
+Fitur:
+
+* Unlimited atau kuota project lebih besar.
+* Generation lebih banyak.
+* Priority AI generation.
+* Advanced schema editor.
+* Export history.
+* Debugger quota.
+* API connector quota.
+
+### Team Plan — Rencana Fase 3
+
+Estimasi harga: Rp 299.000–999.000/bulan per workspace.
+
+Fitur:
+
+* Multi-user workspace.
+* Shared project.
+* Shared error knowledge base.
+* Shared connector config.
+* Billing per workspace atau per seat.
+
+---
+
+## 17. Roadmap Produk
+
+### Fase 1 — MVP: Backend Generator
+
+**Durasi:** Bulan 1–3
+**Target:** Backend Generator Laravel bisa dipakai real user.
+**Fitur utama:**
+
+* Natural language input.
+* AI schema generation.
+* Auth generator.
+* Role-based API.
+* CRUD generator.
+* Laravel export.
+* Swagger/OpenAPI.
+* Project management dasar.
+
+### Fase 2 — Growth: Debugger + API Wrapper Dasar
+
+**Durasi:** Bulan 4–7
+**Target:** Mulai monetisasi awal.
+**Fitur utama:**
+
+* AI Deployment Debugger.
+* Log parser.
+* Root cause analysis.
+* Fix suggestion dengan diff preview.
+* Midtrans connector.
+* RajaOngkir connector.
+* Freemium dan paid plan.
+* Error history.
+
+### Fase 3 — Scale: API Hub + Team Features
+
+**Durasi:** Bulan 8–11
+**Target:** DevMatrix menjadi tool tim.
+**Fitur utama:**
+
+* API connector store.
+* 20+ connector.
+* AI auto-mapping dari dokumentasi API.
+* Team workspace.
+* Role management.
+* Caching, retry, rate limiting.
+* Usage analytics.
+
+### Fase 4 — Full Product: Enterprise & Ecosystem
+
+**Durasi:** Bulan 12–15
+**Target:** DevMatrix menjadi ekosistem developer.
+**Fitur utama:**
+
+* Enterprise plan.
+* Marketplace connector.
+* White-label.
+* CLI tool.
+* VS Code extension.
+* Partnership bootcamp/kampus.
+* Ekspansi regional.
+
+---
+
+## 18. Milestone MVP 12 Minggu
+
+### Minggu 1–2 — Setup Fondasi
+
+* Setup repository.
+* Setup frontend.
+* Setup backend API.
+* Setup database.
+* Setup authentication platform.
+* Setup deployment staging.
+
+### Minggu 3–4 — Project Management & Prompt Input
+
+* Dashboard project.
+* Create project.
+* Prompt input.
+* Prompt template.
+* Usage limit dasar.
+
+### Minggu 5–6 — AI Parser
+
+* Integrasi AI provider.
+* Prompt engineering.
+* JSON schema validation.
+* Role/entity/relationship/permission extraction.
+* Retry handling.
+
+### Minggu 7–8 — Schema Editor
+
+* Entity editor.
+* Field editor.
+* Relationship editor.
+* Permission matrix.
+* Save schema version.
+
+### Minggu 9–10 — Laravel Code Generator
+
+* Migration generator.
+* Model generator.
+* Controller generator.
+* Route generator.
+* Request validation generator.
+* Auth generator.
+* Role middleware generator.
+
+### Minggu 11 — Export & Documentation
+
+* ZIP export.
+* File tree preview.
+* OpenAPI generation.
+* Run instruction.
+* Bug fixing.
+
+### Minggu 12 — Beta Launch
+
+* Landing page.
+* Onboarding polish.
+* Beta user onboarding.
+* Feedback form.
+* Collect 20+ feedback.
+
+---
+
+## 19. Technical Recommendation
+
+### Frontend
+
+* Next.js.
+* TailwindCSS.
+* shadcn/ui.
+* React Hook Form.
+* Zod validation.
+
+### Backend Platform
+
+* Node.js.
+* Fastify atau NestJS.
+* PostgreSQL.
+* Redis untuk queue/cache.
+* Prisma ORM.
+
+### AI Layer
+
+* LLM provider untuk parsing requirement.
+* Prompt versioning.
+* JSON schema validation.
+* Retry mechanism.
+* Output sanitizer.
+
+### Code Generation Layer
+
+* Template-based generator.
+* Laravel stubs.
+* File builder service.
+* ZIP builder.
+* Versioned templates.
+
+### Storage
+
+* PostgreSQL untuk user, project, schema, generation.
+* Object storage untuk file zip jika diperlukan.
+
+### Deployment
+
+* Railway, Fly.io, VPS, atau cloud provider lain.
+* Separate staging dan production.
+
+---
+
+## 20. Risiko dan Mitigasi
+
+### Risiko 1 — Scope Terlalu Besar
+
+**Dampak:** MVP terlambat dan kualitas menurun.
+**Mitigasi:** Fokus hanya pada Backend Generator Laravel. Modul debugger dan API wrapper ditunda ke fase berikutnya.
+
+### Risiko 2 — Hasil AI Tidak Konsisten
+
+**Dampak:** User tidak percaya hasil generate.
+**Mitigasi:** Gunakan JSON schema validation, retry otomatis, schema editor manual, dan template prompt yang terkontrol.
+
+### Risiko 3 — Generated Code Error
+
+**Dampak:** User kecewa karena project tidak bisa dijalankan.
+**Mitigasi:** Buat automated test terhadap generated project, mulai dari pola app sederhana, dan batasi variasi output MVP.
+
+### Risiko 4 — Biaya AI Membengkak
+
+**Dampak:** Margin buruk.
+**Mitigasi:** Batasi free usage, caching hasil parsing, gunakan prompt ringkas, dan siapkan paid plan.
+
+### Risiko 5 — Kompetisi dengan Tool Global
+
+**Dampak:** Sulit bersaing jika positioning terlalu umum.
+**Mitigasi:** Fokus pada Laravel, bahasa Indonesia, API lokal, template kasus lokal, dan workflow developer Indonesia.
+
+### Risiko 6 — User Butuh Customization Tinggi
+
+**Dampak:** Generator terasa kurang fleksibel.
+**Mitigasi:** Sediakan schema editor sebelum generate dan generation history.
+
+---
+
+## 21. Acceptance Criteria MVP Secara Keseluruhan
+
+MVP dianggap berhasil jika:
+
+1. User dapat register dan login.
+2. User dapat membuat project baru.
+3. User dapat menulis prompt kebutuhan aplikasi.
+4. AI dapat mengubah prompt menjadi schema valid.
+5. User dapat mengedit role, entity, field, relationship, dan permission.
+6. Sistem dapat generate project Laravel.
+7. Project dapat diunduh sebagai `.zip`.
+8. Project dapat dijalankan secara lokal dengan instruksi yang tersedia.
+9. Dokumentasi API otomatis tersedia.
+10. Minimal 20 beta user memberikan feedback.
+11. Minimal 30 project berhasil diunduh pada periode beta.
+
+---
+
+## 22. Open Questions
+
+1. Apakah MVP hanya Laravel, atau Laravel + Express?
+   **Rekomendasi:** Laravel dulu.
+
+2. Apakah user perlu visual ERD di MVP?
+   **Rekomendasi:** Tidak wajib. Gunakan schema table/card dulu.
+
+3. Apakah billing langsung aktif di MVP?
+   **Rekomendasi:** Belum. Siapkan limit dan usage tracking saja.
+
+4. Apakah generated project harus langsung deploy?
+   **Rekomendasi:** Tidak untuk MVP. Cukup download dan run local.
+
+5. Apakah perlu multi-user workspace di MVP?
+   **Rekomendasi:** Tidak. Masuk Fase 3.
+
+---
+
+## 23. Keputusan Produk yang Direkomendasikan
+
+Untuk menjaga MVP tetap realistis, keputusan produk yang disarankan adalah:
+
+1. **Framework pertama hanya Laravel.**
+2. **Database target MySQL dan PostgreSQL.**
+3. **Output berupa REST API, bukan fullstack app.**
+4. **Auth menggunakan token-based authentication.**
+5. **Role-based access control dibuat sederhana dulu.**
+6. **Schema editor wajib ada agar user bisa memperbaiki hasil AI.**
+7. **Visual ERD kompleks ditunda.**
+8. **Billing ditunda, tetapi usage limit disiapkan.**
+9. **Debugger dan API Wrapper tidak masuk MVP.**
+10. **Beta launch dilakukan pada akhir bulan ke-3.**
+
+---
+
+## 24. Kesimpulan
+
+DevMatrix memiliki peluang kuat jika dimulai dari masalah yang spesifik dan nyata: developer sering mengulang setup backend dasar. Karena itu, MVP terbaik bukan langsung membangun seluruh platform, melainkan fokus pada **Auto Backend Generator Laravel**.
+
+Dengan MVP yang sempit namun berguna, DevMatrix bisa mendapatkan validasi pasar lebih cepat, mengumpulkan feedback nyata, dan membangun fondasi untuk modul lanjutan seperti AI Deployment Debugger dan Universal API Wrapper.
+
+Arah produk yang paling aman adalah:
+
+> Mulai dari satu fitur yang tajam, validasi ke developer nyata, lalu perluas menjadi platform developer all-in-one secara bertahap.

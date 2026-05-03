@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@source "../index.php";
+@source "./app.js";
+@plugin "daisyui" {
+  themes: light --default, dark;
+}
