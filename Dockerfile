@@ -14,7 +14,10 @@ FROM php:8.2-cli
 
 WORKDIR /app
 
-RUN docker-php-ext-install pdo_mysql mysqli
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libzip-dev zip unzip \
+    && docker-php-ext-install pdo_mysql mysqli zip \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY . .
 COPY --from=assets /app/assets/framework.css ./assets/framework.css

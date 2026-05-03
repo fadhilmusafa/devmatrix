@@ -324,6 +324,8 @@ final class Store
             'audit_events' => [],
             'feedback' => [],
             'payments' => [],
+            'invoices' => [],
+            'deployments' => [],
             'membership_plans' => [
                 [
                     'id' => 'free',

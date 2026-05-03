@@ -3,3 +3,5 @@ node_modules
 .env
 *.zip
 devmatrix-upload
+storage/deployments
+storage/generated

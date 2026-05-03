@@ -9,12 +9,19 @@ Implementasi lokal ini mengikuti dokumen pendukung DevMatrix MVP:
 - Schema editor mendukung roles, entities, fields, relationships, permission matrix, raw JSON, validasi, dan export JSON.
 - Database designer visual mendukung drag/drop tabel dan tarik relasi antar entity memakai kursor.
 - Database designer dibuka sebagai popup lebar agar area drag/drop lebih lega.
-- AI template customizer lokal v2 membantu menyesuaikan template, role, entity, fitur, audience, opsi teknologi, security checklist, UI blueprint, dan release plan.
-- Admin Console terpisah membantu mengelola member, membership, trial, pembayaran, plan, status akun, dan usage beta.
+- AI template customizer lokal v3 membantu menyesuaikan template, role, entity, fitur, audience, opsi teknologi, security checklist, UI blueprint, frontend, testing matrix, dan release plan.
+- Admin Console terpisah membantu mengelola member, membership, trial, invoice, pembayaran, konfirmasi payment lokal, plan, status akun, dan usage beta.
 - UI Builder menyediakan 100+ komponen awal dari header sampai footer untuk menyusun blueprint tampilan.
+- Katalog aplikasi awal diperluas menjadi 24 use case industri, dari sekolah, POS, klinik, finance, hotel, LMS, helpdesk, logistics, sampai manufacturing.
+- Flow member dan admin dipisahkan supaya workspace user tidak bercampur dengan operasi admin.
+- Panel `Beta status` sudah dikunci agar tidak keluar halaman di desktop maupun mobile.
+- Loading overlay, skeleton shimmer, dan micro-interaction tombol ditambahkan untuk proses login, parse, generate, billing, dan deploy.
+- Dark mode diaudit ulang untuk landing, member dashboard, admin dashboard, UI builder, database designer, billing, dan right panel.
 - Generator Laravel membuat auth Sanctum, RBAC sederhana, model, migration, controller, request, resource, OpenAPI, seeder, config minimal, dan test skeleton.
 - Generator frontend membuat starter React/Vite, UI blueprint JSON, styles, dan README frontend.
 - Generator juga menulis `docs/technology-profile.md` sesuai pilihan frontend/UI/auth/docs.
+- Launch Center menyediakan one-click preview, XAMPP local deploy, local package, dan handoff Docker/Vercel/Cloudflare/VPS.
+- DevMatrix Pay Local menyediakan checkout membership dan simulasi payment gateway untuk testing XAMPP.
 - UI memakai build lokal Tailwind CSS v4 + daisyUI v5 di `assets/framework.css`.
 
 ## Jalankan
@@ -70,6 +77,20 @@ Health check:
 curl http://127.0.0.1:8099/api/v1/health
 ```
 
+## Deploy Railway
+
+Repo ini sudah memiliki `Dockerfile` dan `railway.json`. Railway akan memakai Dockerfile di root repo, lalu aplikasi mendengar pada `0.0.0.0:${PORT:-8080}` melalui `router.php`.
+
+Checklist sebelum deploy:
+
+```bash
+npm run build:css
+node --check assets/app.js
+php tests/release_check.php
+```
+
+Di Railway, hubungkan repo GitHub, buat service dari repo ini, pastikan domain publik digenerate, lalu set variable penting seperti `DMX_ADMIN_LOGIN_CODE`, `DMX_CORS_ORIGIN`, dan limit beta bila ingin mengubah default.
+
 ## Status pengembangan
 
 Prototype lokal ini sekarang berada di 100% untuk launch/test lokal di XAMPP dan sekitar 82% menuju production cloud penuh:
@@ -79,6 +100,6 @@ Prototype lokal ini sekarang berada di 100% untuk launch/test lokal di XAMPP dan
 - Landing page, dark/light animation, AI local v3, database designer popup, UI builder, frontend generator, dan admin console MFA sudah bisa dicoba.
 - 10 golden cases lulus smoke test.
 - Output Laravel sudah jauh lebih lengkap, tapi belum menggantikan full Laravel installer.
-- Sisa production utama: integrasi LLM sungguhan, queue Redis, database platform production, object storage, CI/CD, billing, monitoring cloud, dan test generated app sampai `composer install`, `migrate`, `route:list`.
+- Sisa production cloud utama: integrasi LLM provider sungguhan, queue Redis, database platform production, object storage, CI/CD, payment gateway eksternal, monitoring cloud, dan test generated app sampai `composer install`, `migrate`, `route:list`.
 
-Lihat rincian terbaru di `100_PERCENT_XAMPP_LAUNCH_STATUS.md`, checkpoint 90% di `90_PERCENT_LAUNCH_PROGRESS.md`, roadmap industri di `INDUSTRY_TECH_ROADMAP_2026.md`, progres production MVP di `75_PERCENT_PRODUCTION_MVP_STATUS.md`, checkpoint 80% dokumen di `80_PERCENT_STATUS.md`, dan riwayat checkpoint sebelumnya di `SOFT_RELEASE_PROGRESS.md`.
+Lihat rincian terbaru di `100_PERCENT_XAMPP_LAUNCH_STATUS.md`, audit alur di `FLOW_AUDIT_ADMIN_MEMBER_SEPARATION.md`, roadmap industri di `INDUSTRY_TECH_ROADMAP_2026.md`, dan riwayat soft release di `SOFT_RELEASE_PROGRESS.md`.

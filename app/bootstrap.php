@@ -4,6 +4,7 @@ declare(strict_types=1);
 const DMX_ROOT = __DIR__ . '/..';
 const DMX_STORAGE = DMX_ROOT . '/storage';
 const DMX_GENERATED = DMX_STORAGE . '/generated';
+const DMX_DEPLOYMENTS = DMX_STORAGE . '/deployments';
 
 date_default_timezone_set('UTC');
 
@@ -23,7 +24,7 @@ spl_autoload_register(static function (string $class): void {
     }
 });
 
-foreach ([DMX_STORAGE, DMX_GENERATED] as $dir) {
+foreach ([DMX_STORAGE, DMX_GENERATED, DMX_DEPLOYMENTS] as $dir) {
     if (!is_dir($dir)) {
         mkdir($dir, 0775, true);
     }

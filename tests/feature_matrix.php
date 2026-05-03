@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 $baseUrl = rtrim(getenv('DEV_MATRIX_BASE_URL') ?: 'http://127.0.0.1:8099/api/v1', '/');
+$originUrl = preg_replace('#/api/v1$#', '', $baseUrl);
 $email = 'matrix-' . time() . '@devmatrix.local';
 $checks = [];
 
@@ -32,6 +33,15 @@ $ai = request('POST', "$baseUrl/ai/customize-template", [
 pass($checks, 'AI local v3 blueprint', ($ai['data']['ai_engine'] ?? '') === 'devmatrix-local-autonomous-blueprint-v3');
 pass($checks, 'AI sample data', count($ai['data']['sample_data'] ?? []) >= 3);
 pass($checks, 'AI frontend customization', isset($ai['data']['frontend_customization']['pages']));
+$restaurantAi = request('POST', "$baseUrl/ai/customize-template", [
+    'template' => 'restaurant',
+    'app_name' => 'Matrix Cafe Ops',
+    'audience' => 'restoran dan cafe',
+    'roles' => [],
+    'entities' => [],
+    'features' => ['split bill', 'kitchen display'],
+]);
+pass($checks, 'Expanded app AI catalog', ($restaurantAi['data']['domain'] ?? '') === 'restaurant' && in_array('kitchen_tickets', $restaurantAi['data']['entities'] ?? [], true));
 
 $registered = request('POST', "$baseUrl/auth/register", [
     'name' => 'Matrix Feature Tester',
@@ -107,6 +117,15 @@ pass($checks, 'Backend files generated', isset($files['data']['previews']['route
 pass($checks, 'Frontend files generated', isset($files['data']['previews']['frontend/src/App.jsx']));
 pass($checks, 'Technology profile generated', isset($files['data']['previews']['docs/technology-profile.md']));
 
+$deployment = request('POST', "$baseUrl/generations/$generationId/deploy", ['target' => 'preview'], $token);
+pass($checks, 'One-click preview deploy', ($deployment['data']['deployment']['status'] ?? '') === 'deployed');
+$previewPath = $deployment['data']['deployment']['preview_url'] ?? '';
+$preview = requestRaw('GET', preg_match('/^https?:/', $previewPath) ? $previewPath : "$originUrl/$previewPath");
+pass($checks, 'Generated website preview', str_contains($preview, 'DevMatrix live preview'));
+
+$xamppDeploy = request('POST', "$baseUrl/generations/$generationId/deploy", ['target' => 'xampp_local'], $token);
+pass($checks, 'One-click XAMPP local deploy', ($xamppDeploy['data']['deployment']['target'] ?? '') === 'xampp_local');
+
 request('POST', "$baseUrl/feedback", [
     'type' => 'feature_matrix',
     'rating' => 5,
@@ -115,6 +134,15 @@ request('POST', "$baseUrl/feedback", [
     'generation_id' => $generationId,
 ], $token);
 pass($checks, 'Feedback submit', true);
+
+$checkout = request('POST', "$baseUrl/billing/checkout", ['plan_id' => 'pro', 'method' => 'devmatrix_pay_local'], $token);
+$paymentId = (string) ($checkout['data']['payment']['id'] ?? '');
+pass($checks, 'DevMatrix Pay checkout', $paymentId !== '');
+$paid = request('POST', "$baseUrl/payments/$paymentId/pay", ['reference' => 'FEATURE-MATRIX'], $token);
+pass($checks, 'DevMatrix Pay local payment', ($paid['data']['payment']['status'] ?? '') === 'paid');
+$adminCheckout = request('POST', "$baseUrl/billing/checkout", ['plan_id' => 'team', 'method' => 'manual_transfer'], $token);
+$adminPaymentId = (string) ($adminCheckout['data']['payment']['id'] ?? '');
+pass($checks, 'Admin payment queue', $adminPaymentId !== '');
 
 $regularAdmin = request('POST', "$baseUrl/auth/login", ['email' => 'demo@devmatrix.local', 'password' => 'password123']);
 $blocked = request('GET', "$baseUrl/admin/members", null, (string) $regularAdmin['data']['token'], false);
@@ -129,6 +157,11 @@ $admin = request('POST', "$baseUrl/auth/admin-login", [
 $adminToken = (string) $admin['data']['token'];
 $members = request('GET', "$baseUrl/admin/members", null, $adminToken);
 pass($checks, 'Admin console members', ($members['data']['totals']['members'] ?? 0) >= 2);
+$adminPaid = request('PATCH', "$baseUrl/admin/payments/$adminPaymentId", [
+    'status' => 'paid',
+    'reference' => 'ADMIN-FEATURE-MATRIX',
+], $adminToken);
+pass($checks, 'Admin payment confirmation', ($adminPaid['data']['payment']['status'] ?? '') === 'paid');
 $plan = request('PATCH', "$baseUrl/admin/plans/team", [
     'monthly_price' => 299000,
     'project_limit' => 120,
@@ -142,10 +175,17 @@ request('POST', "$baseUrl/auth/logout", null, $adminToken);
 $ui = file_get_contents(__DIR__ . '/../assets/app.js') ?: '';
 $css = file_get_contents(__DIR__ . '/../assets/app.css') ?: '';
 pass($checks, 'Landing step-by-step', str_contains($ui, 'Cara pakai produk'));
+pass($checks, 'Landing role flow', str_contains($ui, 'Pemisahan area kerja') && str_contains($ui, 'Member/User') && str_contains($ui, 'Admin'));
 pass($checks, 'Admin login UI', str_contains($ui, 'adminLoginForm'));
+pass($checks, 'Admin/member shell separation', str_contains($ui, 'admin-app-shell') && str_contains($ui, 'member-workspace'));
+pass($checks, 'Application catalog 24 templates', substr_count($ui, 'summary:') >= 20 && str_contains($ui, 'Manufacturing Ops API') && str_contains($ui, 'Restaurant Order API'));
 pass($checks, 'UI Builder 100+ components', preg_match('/const groups = \{/', $ui) === 1 && substr_count($ui, "'") > 180);
+pass($checks, 'UI Builder wide layout CSS', str_contains($css, '.layout.builder-workspace') && str_contains($css, 'overflow-wrap: anywhere'));
 pass($checks, 'Dark mode contrast CSS', str_contains($css, '[data-theme="dark"] input') && str_contains($css, '--ink: #f3f7f8'));
 pass($checks, 'Theme animation timing', str_contains($css, '1.45s cubic-bezier'));
+pass($checks, 'Beta status contained layout', str_contains($ui, 'beta-status-card') && str_contains($css, 'overflow-x: clip') && str_contains($css, '.beta-meter'));
+pass($checks, 'Loading animation system', str_contains($ui, 'renderLoadingOverlay') && str_contains($css, '.loading-overlay') && str_contains($css, '@keyframes spin') && str_contains($css, '@keyframes shimmer'));
+pass($checks, 'Dark mode dashboard coverage', str_contains($css, '[data-theme="dark"] .right-section') && str_contains($css, '[data-theme="dark"] .project-item') && str_contains($css, '[data-theme="dark"] .loading-card'));
 pass($checks, 'Designer modal CSS', str_contains($css, '.designer-modal'));
 
 request('POST', "$baseUrl/auth/logout", null, $token);
@@ -200,4 +240,17 @@ function request(string $method, string $url, ?array $body = null, ?string $toke
     }
 
     return $decoded;
+}
+
+function requestRaw(string $method, string $url): string
+{
+    $context = stream_context_create([
+        'http' => [
+            'method' => $method,
+            'ignore_errors' => true,
+            'timeout' => 30,
+        ],
+    ]);
+
+    return (string) file_get_contents($url, false, $context);
 }

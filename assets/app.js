@@ -3,24 +3,279 @@ const actions = ['create', 'read', 'update', 'delete'];
 
 const templates = {
   school: {
+    category: 'Pendidikan',
     label: 'Sekolah',
     name: 'School Management API',
+    summary: 'Siswa, guru, kelas, nilai, rapor, dan presensi.',
+    audience: 'sekolah, madrasah, kursus, dan admin akademik',
+    roles: ['admin', 'guru', 'wali_kelas', 'siswa'],
+    entities: ['students', 'teachers', 'classes', 'subjects', 'grades', 'reports'],
+    features: ['rapor digital', 'presensi', 'permission per role'],
     prompt: 'Buat backend API untuk aplikasi sekolah. Role: admin, guru, wali kelas, siswa. Admin mengelola semua data. Guru bisa input nilai untuk mata pelajarannya. Wali kelas bisa mengelola siswa di kelasnya dan melihat rapor. Entity utama: siswa, guru, kelas, mata pelajaran, nilai, rapor.'
   },
   pos: {
+    category: 'Retail',
     label: 'POS',
     name: 'POS API',
+    summary: 'Produk, kategori, transaksi, kasir, dan pembayaran.',
+    audience: 'toko retail, kasir, dan owner UMKM',
+    roles: ['owner', 'kasir'],
+    entities: ['products', 'categories', 'transactions', 'transaction_items', 'payments'],
+    features: ['stok minimum', 'laporan penjualan harian', 'refund tracking'],
     prompt: 'Buat backend API untuk POS sederhana. Role: owner dan kasir. Owner mengelola produk, kategori, laporan transaksi. Kasir membuat transaksi dan mencatat pembayaran. Entity: produk, kategori, transaksi, item transaksi, pembayaran.'
   },
   inventory: {
+    category: 'Operasional',
     label: 'Inventory',
     name: 'Inventory API',
+    summary: 'Supplier, gudang, stok, purchase order, dan movement.',
+    audience: 'gudang, distributor, dan tim operasional',
+    roles: ['admin', 'warehouse_manager', 'staff'],
+    entities: ['products', 'suppliers', 'warehouses', 'stocks', 'stock_movements', 'purchase_orders'],
+    features: ['multi gudang', 'reorder point', 'stok masuk keluar'],
     prompt: 'Buat backend API inventory gudang. Role: admin dan staff. Admin mengelola produk, supplier, stok, dan pergerakan stok. Staff mencatat stok masuk dan stok keluar. Entity: products, suppliers, stocks, stock movements.'
   },
+  booking: {
+    category: 'Reservasi',
+    label: 'Booking',
+    name: 'Venue Booking API',
+    summary: 'Venue, jadwal, booking, deposit, dan pembayaran.',
+    audience: 'venue olahraga, studio, klinik appointment, dan rental ruang',
+    roles: ['admin', 'operator', 'customer'],
+    entities: ['venues', 'schedules', 'bookings', 'customers', 'payments', 'availability_blocks'],
+    features: ['calendar availability', 'reschedule flow', 'deposit payment'],
+    prompt: 'Buat backend API booking lapangan. Role: admin, operator, customer. Admin mengelola venue dan jadwal. Customer membuat booking dan pembayaran deposit. Entity: venues, schedules, bookings, customers, payments, availability blocks.'
+  },
+  ecommerce: {
+    category: 'Commerce',
+    label: 'E-commerce',
+    name: 'Ecommerce API',
+    summary: 'Produk, cart, order, shipment, pembayaran, dan review.',
+    audience: 'toko online, seller, dan buyer',
+    roles: ['admin', 'seller', 'buyer', 'support'],
+    entities: ['products', 'variants', 'carts', 'orders', 'order_items', 'shipments', 'payments', 'reviews'],
+    features: ['cart recovery', 'shipment tracking', 'voucher rules'],
+    prompt: 'Buat backend API e-commerce sederhana. Role: admin, seller, buyer, support. Seller mengelola produk dan variant. Buyer membuat cart dan order. Entity: products, variants, carts, orders, order_items, shipments, payments, reviews.'
+  },
+  crm: {
+    category: 'Sales',
+    label: 'CRM',
+    name: 'CRM API',
+    summary: 'Leads, pipeline, deals, contacts, dan follow-up.',
+    audience: 'sales team, agency, dan bisnis B2B',
+    roles: ['admin', 'sales_manager', 'sales_rep'],
+    entities: ['leads', 'accounts', 'contacts', 'deals', 'activities', 'pipelines', 'notes'],
+    features: ['pipeline kanban', 'follow-up reminders', 'deal scoring'],
+    prompt: 'Buat backend API CRM. Role: admin, sales manager, sales rep. Sales mengelola leads, accounts, contacts, deals, activities, pipeline, dan notes. Entity utama: leads, accounts, contacts, deals, activities, pipelines, notes.'
+  },
+  attendance: {
+    category: 'HR',
+    label: 'Presensi',
+    name: 'Attendance API',
+    summary: 'Karyawan, presensi, cuti, department, dan approval.',
+    audience: 'HR, manager, dan karyawan',
+    roles: ['admin', 'manager', 'karyawan'],
+    entities: ['employees', 'attendances', 'leaves', 'departments', 'approval_requests'],
+    features: ['approval cuti', 'rekap presensi', 'late tracking'],
+    prompt: 'Buat backend API presensi karyawan. Role: admin, manager, karyawan. Admin mengelola karyawan dan department. Manager menyetujui cuti. Entity: employees, attendances, leaves, departments, approval requests.'
+  },
+  blog: {
+    category: 'Content',
+    label: 'Blog',
+    name: 'Blog API',
+    summary: 'Post, kategori, tag, komentar, review, dan publishing.',
+    audience: 'media online, content team, dan komunitas',
+    roles: ['admin', 'author', 'editor'],
+    entities: ['posts', 'categories', 'tags', 'comments', 'editorial_reviews'],
+    features: ['editorial review', 'publish schedule', 'moderasi komentar'],
+    prompt: 'Buat backend API blog multi author. Role: admin, author, editor. Author membuat post, editor review konten, admin moderasi komentar. Entity: posts, categories, tags, comments, editorial reviews.'
+  },
+  project_management: {
+    category: 'Productivity',
+    label: 'Project Mgmt',
+    name: 'Project Management API',
+    summary: 'Project, milestone, task, sprint, komentar, dan time entry.',
+    audience: 'software house, agency, startup, dan tim internal',
+    roles: ['admin', 'project_manager', 'member', 'client'],
+    entities: ['projects', 'milestones', 'tasks', 'sprints', 'comments', 'time_entries'],
+    features: ['kanban board', 'time tracking', 'client portal'],
+    prompt: 'Buat backend API project management. Role: admin, project manager, member, client. Project manager mengelola milestone, sprint, task, komentar, dan time entries. Entity: projects, milestones, tasks, sprints, comments, time entries.'
+  },
   clinic: {
+    category: 'Health',
     label: 'Klinik',
     name: 'Clinic API',
+    summary: 'Pasien, dokter, appointment, rekam medis, resep, dan invoice.',
+    audience: 'klinik, praktik dokter, dan tim administrasi kesehatan',
+    roles: ['admin', 'dokter', 'perawat', 'pasien'],
+    entities: ['patients', 'doctors', 'appointments', 'medical_records', 'prescriptions', 'invoices'],
+    features: ['jadwal appointment', 'rekam medis', 'resep digital'],
     prompt: 'Buat backend API klinik. Role: admin, dokter, pasien. Admin mengelola pasien dan dokter. Dokter mencatat appointment dan rekam medis. Pasien melihat jadwal dan riwayat. Entity: patients, doctors, appointments, medical records.'
+  },
+  finance: {
+    category: 'Finance',
+    label: 'Finance',
+    name: 'Finance Ops API',
+    summary: 'Invoice, expense, vendor, account, cashflow, dan approval.',
+    audience: 'finance team, accountant, dan owner bisnis',
+    roles: ['admin', 'finance_manager', 'accountant', 'viewer'],
+    entities: ['invoices', 'payments', 'expenses', 'vendors', 'accounts', 'cashflow_entries'],
+    features: ['invoice aging', 'expense approval', 'cashflow forecast'],
+    prompt: 'Buat backend API finance operations. Role: admin, finance manager, accountant, viewer. Entity utama: invoices, payments, expenses, vendors, accounts, cashflow entries. Fitur: invoice aging, expense approval, cashflow forecast.'
+  },
+  restaurant: {
+    category: 'F&B',
+    label: 'Restaurant',
+    name: 'Restaurant Order API',
+    summary: 'Menu, meja, order, kitchen ticket, payment, dan reservation.',
+    audience: 'restoran, cafe, cloud kitchen, dan kasir F&B',
+    roles: ['owner', 'cashier', 'waiter', 'kitchen'],
+    entities: ['menus', 'tables', 'orders', 'order_items', 'kitchen_tickets', 'payments', 'reservations'],
+    features: ['table order', 'kitchen ticket status', 'daily revenue'],
+    prompt: 'Buat backend API restaurant order. Role: owner, cashier, waiter, kitchen. Entity utama: menus, tables, orders, order_items, kitchen_tickets, payments, reservations. Fitur: table order, kitchen ticket status, daily revenue.'
+  },
+  hotel: {
+    category: 'Hospitality',
+    label: 'Hotel',
+    name: 'Hotel Management API',
+    summary: 'Room, guest, reservation, housekeeping, invoice, dan check-in.',
+    audience: 'hotel kecil, guest house, dan property hospitality',
+    roles: ['admin', 'front_desk', 'housekeeping', 'guest'],
+    entities: ['rooms', 'guests', 'reservations', 'check_ins', 'housekeeping_tasks', 'invoices', 'payments'],
+    features: ['room availability', 'check-in flow', 'housekeeping board'],
+    prompt: 'Buat backend API hotel management. Role: admin, front desk, housekeeping, guest. Entity utama: rooms, guests, reservations, check_ins, housekeeping_tasks, invoices, payments. Fitur: room availability, check-in flow, housekeeping board.'
+  },
+  lms: {
+    category: 'Pendidikan',
+    label: 'LMS',
+    name: 'Learning Management API',
+    summary: 'Course, lesson, enrollment, quiz, assignment, dan certificate.',
+    audience: 'kursus online, bootcamp, sekolah, dan mentor',
+    roles: ['admin', 'instructor', 'student'],
+    entities: ['courses', 'lessons', 'enrollments', 'quizzes', 'assignments', 'certificates'],
+    features: ['progress tracking', 'quiz grading', 'certificate generation'],
+    prompt: 'Buat backend API learning management system. Role: admin, instructor, student. Entity utama: courses, lessons, enrollments, quizzes, assignments, certificates. Fitur: progress tracking, quiz grading, certificate generation.'
+  },
+  helpdesk: {
+    category: 'Support',
+    label: 'Helpdesk',
+    name: 'Helpdesk Ticket API',
+    summary: 'Ticket, SLA, customer, agent, comment, dan knowledge base.',
+    audience: 'support team, SaaS, dan IT helpdesk',
+    roles: ['admin', 'support_manager', 'agent', 'customer'],
+    entities: ['tickets', 'customers', 'agents', 'sla_policies', 'ticket_comments', 'knowledge_articles'],
+    features: ['SLA tracking', 'assignment queue', 'knowledge base'],
+    prompt: 'Buat backend API helpdesk ticketing. Role: admin, support manager, agent, customer. Entity utama: tickets, customers, agents, sla_policies, ticket_comments, knowledge_articles. Fitur: SLA tracking, assignment queue, knowledge base.'
+  },
+  real_estate: {
+    category: 'Property',
+    label: 'Real Estate',
+    name: 'Real Estate Listing API',
+    summary: 'Property, listing, agent, lead, viewing, dan offer.',
+    audience: 'agen properti, developer perumahan, dan listing portal',
+    roles: ['admin', 'agent', 'buyer', 'seller'],
+    entities: ['properties', 'listings', 'agents', 'leads', 'viewings', 'offers'],
+    features: ['listing approval', 'viewing schedule', 'lead capture'],
+    prompt: 'Buat backend API real estate listing. Role: admin, agent, buyer, seller. Entity utama: properties, listings, agents, leads, viewings, offers. Fitur: listing approval, viewing schedule, lead capture.'
+  },
+  gym: {
+    category: 'Membership',
+    label: 'Gym',
+    name: 'Gym Membership API',
+    summary: 'Member, package, attendance, trainer, schedule, dan payment.',
+    audience: 'gym, studio fitness, trainer, dan member',
+    roles: ['admin', 'trainer', 'member'],
+    entities: ['members', 'packages', 'attendances', 'trainers', 'class_schedules', 'payments'],
+    features: ['membership expiry', 'class booking', 'attendance tracking'],
+    prompt: 'Buat backend API gym membership. Role: admin, trainer, member. Entity utama: members, packages, attendances, trainers, class_schedules, payments. Fitur: membership expiry, class booking, attendance tracking.'
+  },
+  logistics: {
+    category: 'Logistics',
+    label: 'Logistics',
+    name: 'Logistics Tracking API',
+    summary: 'Shipment, package, driver, vehicle, route, dan tracking event.',
+    audience: 'kurir, ekspedisi lokal, dan warehouse delivery',
+    roles: ['admin', 'dispatcher', 'driver', 'customer'],
+    entities: ['shipments', 'packages', 'drivers', 'vehicles', 'routes', 'tracking_events'],
+    features: ['tracking status', 'driver assignment', 'delivery proof'],
+    prompt: 'Buat backend API logistics tracking. Role: admin, dispatcher, driver, customer. Entity utama: shipments, packages, drivers, vehicles, routes, tracking_events. Fitur: tracking status, driver assignment, delivery proof.'
+  },
+  rental: {
+    category: 'Rental',
+    label: 'Rental',
+    name: 'Rental Asset API',
+    summary: 'Asset, booking, contract, customer, inspection, dan invoice.',
+    audience: 'rental kendaraan, alat berat, kamera, dan perlengkapan event',
+    roles: ['admin', 'operator', 'customer'],
+    entities: ['assets', 'customers', 'rental_bookings', 'contracts', 'inspections', 'invoices', 'payments'],
+    features: ['availability calendar', 'deposit tracking', 'return inspection'],
+    prompt: 'Buat backend API rental asset. Role: admin, operator, customer. Entity utama: assets, customers, rental_bookings, contracts, inspections, invoices, payments. Fitur: availability calendar, deposit tracking, return inspection.'
+  },
+  event: {
+    category: 'Event',
+    label: 'Event',
+    name: 'Event Ticketing API',
+    summary: 'Event, ticket, attendee, order, check-in, dan promo code.',
+    audience: 'event organizer, seminar, konser kecil, dan komunitas',
+    roles: ['admin', 'organizer', 'staff', 'attendee'],
+    entities: ['events', 'tickets', 'attendees', 'orders', 'check_ins', 'promo_codes'],
+    features: ['QR check-in', 'ticket quota', 'promo rules'],
+    prompt: 'Buat backend API event ticketing. Role: admin, organizer, staff, attendee. Entity utama: events, tickets, attendees, orders, check_ins, promo_codes. Fitur: QR check-in, ticket quota, promo rules.'
+  },
+  nonprofit: {
+    category: 'Community',
+    label: 'Donasi',
+    name: 'Donation Platform API',
+    summary: 'Campaign, donor, donation, payout, update, dan receipt.',
+    audience: 'yayasan, komunitas, campaign sosial, dan fundraiser',
+    roles: ['admin', 'campaign_manager', 'donor'],
+    entities: ['campaigns', 'donors', 'donations', 'payouts', 'campaign_updates', 'receipts'],
+    features: ['donation receipt', 'campaign progress', 'payout approval'],
+    prompt: 'Buat backend API donation platform. Role: admin, campaign manager, donor. Entity utama: campaigns, donors, donations, payouts, campaign_updates, receipts. Fitur: donation receipt, campaign progress, payout approval.'
+  },
+  library: {
+    category: 'Pendidikan',
+    label: 'Library',
+    name: 'Library System API',
+    summary: 'Book, member, loan, return, fine, dan reservation.',
+    audience: 'perpustakaan sekolah, kampus, dan komunitas baca',
+    roles: ['admin', 'librarian', 'member'],
+    entities: ['books', 'members', 'loans', 'returns', 'fines', 'reservations'],
+    features: ['loan due date', 'fine calculation', 'book reservation'],
+    prompt: 'Buat backend API library system. Role: admin, librarian, member. Entity utama: books, members, loans, returns, fines, reservations. Fitur: loan due date, fine calculation, book reservation.'
+  },
+  manufacturing: {
+    category: 'Manufacturing',
+    label: 'Manufacturing',
+    name: 'Manufacturing Ops API',
+    summary: 'Work order, BOM, material, production batch, QC, dan downtime.',
+    audience: 'pabrik kecil, workshop produksi, dan tim quality control',
+    roles: ['admin', 'production_manager', 'operator', 'qc'],
+    entities: ['work_orders', 'bill_of_materials', 'materials', 'production_batches', 'quality_checks', 'downtimes'],
+    features: ['work order tracking', 'material usage', 'quality check'],
+    prompt: 'Buat backend API manufacturing operations. Role: admin, production manager, operator, QC. Entity utama: work_orders, bill_of_materials, materials, production_batches, quality_checks, downtimes. Fitur: work order tracking, material usage, quality check.'
+  },
+  repair_service: {
+    category: 'Service',
+    label: 'Repair',
+    name: 'Repair Service API',
+    summary: 'Customer, device, service ticket, technician, part, dan invoice.',
+    audience: 'service center, bengkel elektronik, dan repair shop',
+    roles: ['admin', 'technician', 'customer'],
+    entities: ['customers', 'devices', 'service_tickets', 'technicians', 'parts', 'invoices'],
+    features: ['repair status', 'spare part usage', 'customer notification'],
+    prompt: 'Buat backend API repair service. Role: admin, technician, customer. Entity utama: customers, devices, service_tickets, technicians, parts, invoices. Fitur: repair status, spare part usage, customer notification.'
+  },
+  pharmacy: {
+    category: 'Health',
+    label: 'Pharmacy',
+    name: 'Pharmacy Inventory API',
+    summary: 'Medicine, batch, prescription, sale, supplier, dan expiry alert.',
+    audience: 'apotek, klinik farmasi, dan staff inventory obat',
+    roles: ['admin', 'pharmacist', 'cashier'],
+    entities: ['medicines', 'medicine_batches', 'prescriptions', 'sales', 'suppliers', 'expiry_alerts'],
+    features: ['expiry tracking', 'batch stock', 'prescription sale'],
+    prompt: 'Buat backend API pharmacy inventory. Role: admin, pharmacist, cashier. Entity utama: medicines, medicine_batches, prescriptions, sales, suppliers, expiry_alerts. Fitur: expiry tracking, batch stock, prescription sale.'
   }
 };
 
@@ -143,6 +398,7 @@ const state = {
   user: null,
   usage: null,
   stats: null,
+  billing: null,
   projects: [],
   selectedId: '',
   detail: null,
@@ -154,6 +410,7 @@ const state = {
   adminTab: 'overview',
   uiCategory: 'all',
   uiSelection: [],
+  launchTarget: 'preview',
   authMode: 'register',
   schemaId: '',
   schemaDraft: null,
@@ -262,12 +519,52 @@ document.addEventListener('click', async (event) => {
     return;
   }
 
+  if (action === 'member-workspace') {
+    await openMemberWorkspace();
+    return;
+  }
+
   if (action === 'ui-builder') {
     state.mode = 'ui-builder';
     state.detail = null;
     state.selectedId = '';
     state.notice = { type: 'ok', text: 'UI Builder siap. Pilih komponen awal untuk menyusun blueprint tampilan.' };
     render();
+    return;
+  }
+
+  if (action === 'billing-dashboard') {
+    await openBillingDashboard();
+    return;
+  }
+
+  if (action === 'checkout-plan') {
+    await checkoutPlan(target.dataset.planId || 'pro');
+    return;
+  }
+
+  if (action === 'pay-payment') {
+    await payPayment(target.dataset.paymentId || '');
+    return;
+  }
+
+  if (action === 'admin-set-payment-status') {
+    await adminSetPaymentStatus(target.dataset.paymentId || '', target.dataset.status || 'manual_review');
+    return;
+  }
+
+  if (action === 'deploy-generation') {
+    await deployGeneration(target.dataset.generationId || '', target.dataset.target || 'preview');
+    return;
+  }
+
+  if (action === 'customize-ui-current') {
+    openProjectUiBuilder();
+    return;
+  }
+
+  if (action === 'save-ui-blueprint') {
+    await saveUiBlueprint();
     return;
   }
 
@@ -628,11 +925,12 @@ async function logout() {
 }
 
 async function loadProjects() {
-  const [me, projects, stats] = await Promise.all([api('auth/me'), api('projects'), api('stats/me')]);
+  const [me, projects, stats, billing] = await Promise.all([api('auth/me'), api('projects'), api('stats/me'), api('billing/me')]);
   state.user = me.user;
   state.usage = me.usage;
   state.projects = projects.items || [];
   state.stats = stats;
+  state.billing = billing;
 }
 
 async function selectProject(projectId, shouldRender = true) {
@@ -758,6 +1056,17 @@ async function openAdminDashboard() {
   }
 }
 
+async function openMemberWorkspace() {
+  state.mode = 'create';
+  state.adminMembers = null;
+  state.notice = null;
+  if (state.projects.length > 0) {
+    await selectProject(state.selectedId || state.projects[0].id);
+    return;
+  }
+  render();
+}
+
 async function saveMember(memberId) {
   if (!memberId) return;
   const plan = document.querySelector(`[data-member-plan="${cssEscape(memberId)}"]`)?.value || 'free';
@@ -803,6 +1112,124 @@ async function savePlan(planId) {
     });
     state.adminMembers = await api('admin/members');
     state.notice = { type: 'ok', text: 'Plan membership berhasil diperbarui.' };
+  } catch (error) {
+    state.notice = toNotice(error, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function openBillingDashboard() {
+  state.mode = 'billing';
+  state.detail = null;
+  state.selectedId = '';
+  setBusy(true);
+  try {
+    state.billing = await api('billing/me');
+    state.notice = { type: 'ok', text: 'Billing dan membership siap dikelola.' };
+  } catch (error) {
+    state.notice = toNotice(error, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function checkoutPlan(planId) {
+  setBusy(true);
+  try {
+    await api('billing/checkout', {
+      method: 'POST',
+      body: { plan_id: planId, method: 'devmatrix_pay_local' }
+    });
+    await loadProjects();
+    state.mode = 'billing';
+    state.notice = { type: 'ok', text: 'Invoice DevMatrix Pay dibuat. Kamu bisa mensimulasikan pembayaran lokal.' };
+  } catch (error) {
+    state.notice = toNotice(error, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function payPayment(paymentId) {
+  if (!paymentId) return;
+  setBusy(true);
+  try {
+    await api(`payments/${paymentId}/pay`, {
+      method: 'POST',
+      body: { reference: `LOCAL-${Date.now()}` }
+    });
+    await loadProjects();
+    state.mode = 'billing';
+    state.notice = { type: 'ok', text: 'Pembayaran lokal berhasil. Membership aktif.' };
+  } catch (error) {
+    state.notice = toNotice(error, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function adminSetPaymentStatus(paymentId, status) {
+  if (!paymentId) return;
+  setBusy(true);
+  try {
+    await api(`admin/payments/${paymentId}`, {
+      method: 'PATCH',
+      body: { status, reference: `ADMIN-${Date.now()}` }
+    });
+    state.adminMembers = await api('admin/members');
+    state.adminTab = 'payments';
+    state.notice = { type: 'ok', text: `Status pembayaran diperbarui menjadi ${status}.` };
+  } catch (error) {
+    state.notice = toNotice(error, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function deployGeneration(generationId, target) {
+  if (!generationId) return;
+  setBusy(true);
+  try {
+    const payload = await api(`generations/${generationId}/deploy`, {
+      method: 'POST',
+      body: { target }
+    });
+    if (state.detail?.id) {
+      state.detail = await api(`projects/${state.detail.id}`);
+    }
+    state.notice = { type: 'ok', text: `${payload.deployment.provider} siap. Preview dan instruksi deploy tersedia di Launch Center.` };
+  } catch (error) {
+    state.notice = toNotice(error, true);
+  } finally {
+    setBusy(false);
+  }
+}
+
+function openProjectUiBuilder() {
+  if (state.detail?.ui_blueprint?.length) {
+    state.uiSelection = clone(state.detail.ui_blueprint);
+  }
+  state.mode = 'ui-builder';
+  state.notice = { type: 'ok', text: 'Customize UI project ini, lalu simpan blueprint sebelum deploy/export.' };
+  render();
+}
+
+async function saveUiBlueprint() {
+  if (!state.detail?.id && !state.selectedId) {
+    state.notice = { type: 'ok', text: 'Blueprint UI tersimpan di sesi ini dan akan ikut project baru berikutnya.' };
+    render();
+    return;
+  }
+  const projectId = state.detail?.id || state.selectedId;
+  setBusy(true);
+  try {
+    state.detail = await api(`projects/${projectId}`, {
+      method: 'PATCH',
+      body: { ui_blueprint: state.uiSelection }
+    });
+    state.mode = 'detail';
+    state.notice = { type: 'ok', text: 'UI blueprint project berhasil disimpan.' };
   } catch (error) {
     state.notice = toNotice(error, true);
   } finally {
@@ -1319,13 +1746,13 @@ function renderAuthShell() {
       <main class="marketing-page">
         <section class="hero-stage">
           <div class="auth-copy">
-            <div class="hero-eyebrow">Laravel API generator - private beta</div>
-            <h2>Buat backend Laravel dari prompt, review schema, lalu download ZIP.</h2>
-            <p>DevMatrix membantu developer membuat auth, RBAC, CRUD API, migration, seeder, dan dokumentasi API otomatis dari schema yang bisa kamu koreksi sebelum generator berjalan.</p>
+            <div class="hero-eyebrow">Full-stack Laravel generator - private beta</div>
+            <h2>Buat aplikasi Laravel API + frontend dari prompt, lalu preview dan deploy.</h2>
+            <p>DevMatrix membantu developer membuat auth, RBAC, CRUD API, migration, seeder, frontend starter, dokumentasi API, billing lokal, dan launch preview dari schema yang bisa kamu koreksi sebelum generator berjalan.</p>
             <div class="auth-proof">
               <span>10 golden cases</span>
               <span>Schema-first</span>
-              <span>ZIP Laravel</span>
+              <span>ZIP full-stack</span>
               <span>OpenAPI draft</span>
               <span>AI customizer lokal</span>
               <span>Database designer</span>
@@ -1372,7 +1799,7 @@ function renderAuthShell() {
               </div>
               <div>
                 <small>Output</small>
-                <strong>Laravel ZIP + OpenAPI</strong>
+                <strong>Laravel + Frontend + OpenAPI</strong>
               </div>
             </div>
           </div>
@@ -1385,12 +1812,12 @@ function renderAuthShell() {
             ${marketingFeature('AI-safe schema', 'Parser hanya menghasilkan ProjectSchema v1, bukan kode bebas.')}
             ${marketingFeature('Schema editor', 'Edit roles, entities, fields, relationships, permission matrix, dan raw JSON.')}
             ${marketingFeature('Database designer', 'Buat tabel dengan UI drag and drop lalu tarik relasi antar tabel memakai kursor.')}
-            ${marketingFeature('AI template customizer', 'Sistem AI lokal v2 untuk menyesuaikan template, role, entity, fitur, stack, API, security, dan release plan.')}
+            ${marketingFeature('AI template customizer', 'Sistem AI lokal v3 untuk menyesuaikan template, role, entity, fitur, stack, API, security, frontend, dan release plan.')}
             ${marketingFeature('UI builder', 'Rakit blueprint tampilan dari 100+ komponen awal, dari header sampai footer.')}
             ${marketingFeature('Admin Console', 'Kelola member, membership, trial, pembayaran, status akun, dan usage produk.')}
-            ${marketingFeature('Laravel generator', 'Generate auth Sanctum, RBAC, CRUD, migration, seeder, OpenAPI, README, dan test skeleton.')}
+            ${marketingFeature('Full-stack generator', 'Generate starter Laravel API plus frontend React/Vite, OpenAPI, README, dan test skeleton.')}
             ${marketingFeature('Quality check', 'Cek schema, warnings, permission coverage, dan quality score sebelum generate.')}
-            ${marketingFeature('Download ZIP', 'Preview file tree lalu download starter backend untuk dikembangkan lagi.')}
+            ${marketingFeature('Launch Center', 'Preview website jadi, deploy lokal XAMPP, buat package, atau siapkan handoff Docker/Vercel/Cloudflare/VPS.')}
           </div>
         </section>
 
@@ -1401,7 +1828,8 @@ function renderAuthShell() {
             ${howToItem('2', 'Customize dengan AI lokal', 'Isi target pengguna, role, entity, fitur, stack, API style, data layer, dan deployment.')}
             ${howToItem('3', 'Review schema dan database', 'Edit field, permission, lalu buka database designer popup untuk drag/drop tabel dan tarik relasi.')}
             ${howToItem('4', 'Susun UI blueprint', 'Gunakan UI Builder untuk memilih komponen halaman sebelum handoff ke frontend.')}
-            ${howToItem('5', 'Generate dan uji', 'Generate ZIP Laravel, cek OpenAPI, README, technology profile, lalu kirim feedback.')}
+            ${howToItem('5', 'Generate full-stack', 'Generate ZIP Laravel + frontend, cek OpenAPI, README, technology profile, dan preview file.')}
+            ${howToItem('6', 'Preview dan deploy', 'Buka Launch Center untuk preview, deploy lokal XAMPP, local package, Docker, Vercel, Cloudflare, atau VPS handoff.')}
           </div>
         </section>
 
@@ -1411,16 +1839,25 @@ function renderAuthShell() {
             ${workflowStep('1', 'Pilih template', 'Mulai dari sekolah, POS, inventory, klinik, atau custom prompt.')}
             ${workflowStep('2', 'Customize AI', 'Masukkan audience, role, entity, fitur, dan stack yang diinginkan.')}
             ${workflowStep('3', 'Design database', 'Review schema, drag tabel, dan tarik relasi antar entity.')}
-            ${workflowStep('4', 'Generate ZIP', 'DevMatrix membuat starter Laravel deterministik untuk dicoba tester.')}
+            ${workflowStep('4', 'Generate full-stack', 'DevMatrix membuat starter Laravel, frontend, docs, dan test skeleton.')}
+            ${workflowStep('5', 'Preview dan deploy', 'Tester bisa melihat hasil jadi, customize, lalu deploy lokal atau export.')}
+          </div>
+        </section>
+
+        <section id="role-flow" class="marketing-section">
+          <div class="section-kicker">Pemisahan area kerja</div>
+          <div class="role-flow-grid">
+            ${roleFlowCard('Member/User', ['Pilih aplikasi', 'Customize AI dan teknologi', 'Review schema dan database', 'Generate backend + frontend', 'Preview, deploy, download, dan feedback'])}
+            ${roleFlowCard('Admin', ['Login admin dengan kode keamanan', 'Kelola member dan status akun', 'Atur plan, limit, trial, dan harga', 'Pantau invoice dan pembayaran', 'Konfirmasi payment lokal atau refund simulasi'])}
           </div>
         </section>
 
         <section id="dokumentasi" class="marketing-section">
           <div class="section-kicker">Dokumentasi ringkas</div>
           <div class="doc-grid">
-            ${docTile('API platform', 'Endpoint utama berada di /api/v1 untuk auth, project, schema validation, generation, stats, feedback, AI customizer, dan admin members.')}
+            ${docTile('API platform', 'Endpoint utama berada di /api/v1 untuk auth, project, schema validation, generation, billing, deployment, feedback, AI customizer, dan admin members.')}
             ${docTile('ProjectSchema v1', 'Semua prompt diubah menjadi kontrak schema: roles, entities, relationships, permissions, assumptions, dan quality score.')}
-            ${docTile('Generator output', 'ZIP berisi Laravel starter, migration, controller, request validation, resource, seeder, route API, OpenAPI, README, dan test skeleton.')}
+            ${docTile('Generator output', 'ZIP berisi Laravel starter, frontend React/Vite, migration, controller, request validation, resource, seeder, route API, OpenAPI, README, dan test skeleton.')}
           </div>
         </section>
 
@@ -1429,18 +1866,15 @@ function renderAuthShell() {
           <div class="tech-stack-grid">
             ${techStackItem('UI app', 'Tailwind CSS v4, daisyUI v5, CSS custom properties, dan vanilla JS SPA ringan.')}
             ${techStackItem('Runtime MVP', 'PHP 8+, API lokal, JSON storage, session token, rate limit, audit log, dan readiness check.')}
-            ${techStackItem('Output target', 'Laravel 11/12 compatible starter, Sanctum token auth, RBAC middleware, OpenAPI 3, PHPUnit skeleton.')}
+            ${techStackItem('Output target', 'Laravel 13-ready profile, React/Vite frontend, Sanctum token auth, RBAC middleware, OpenAPI 3, PHPUnit skeleton.')}
             ${techStackItem('Peruntukan', 'Developer freelance, tim internal, student, bootcamp, dan product builder yang butuh starter backend cepat.')}
           </div>
         </section>
 
         <section class="marketing-section">
-          <div class="section-kicker">Template awal</div>
+          <div class="section-kicker">Katalog aplikasi</div>
           <div class="template-showcase">
-            ${templateBadge('Sekolah', 'siswa, guru, kelas, nilai')}
-            ${templateBadge('POS', 'produk, transaksi, pembayaran')}
-            ${templateBadge('Inventory', 'stok, supplier, movement')}
-            ${templateBadge('Klinik', 'pasien, dokter, rekam medis')}
+            ${Object.values(templates).slice(0, 16).map((item) => templateBadge(item.label, item.summary || item.name)).join('')}
           </div>
         </section>
 
@@ -1457,8 +1891,9 @@ function renderAuthShell() {
           <div class="section-kicker">Batasan jujur MVP</div>
           <ul class="limit-list">
             <li>Output adalah starter backend, tetap perlu review developer sebelum production.</li>
-            <li>Parser private beta masih template/golden-case based, belum memakai LLM provider sungguhan.</li>
-            <li>Deployment otomatis, billing, dan team collaboration belum aktif.</li>
+            <li>Parser private beta masih deterministic-template based; AI lokal belum memakai model LLM besar.</li>
+            <li>DevMatrix Pay Local adalah simulasi payment gateway untuk testing, belum memproses uang sungguhan.</li>
+            <li>Deploy Vercel, Cloudflare, Docker, dan VPS saat ini berupa package/handoff profile; integrasi API provider bisa menjadi fase berikutnya.</li>
           </ul>
         </section>
 
@@ -1478,6 +1913,7 @@ function renderAuthShell() {
           </details>
         </section>
       </main>
+      ${renderLoadingOverlay()}
     </div>
   `;
 }
@@ -1525,6 +1961,17 @@ function workflowStep(number, title, body) {
       <span>${number}</span>
       <strong>${title}</strong>
       <p>${body}</p>
+    </article>
+  `;
+}
+
+function roleFlowCard(title, items) {
+  return `
+    <article class="role-flow-card">
+      <strong>${title}</strong>
+      <ol>
+        ${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+      </ol>
     </article>
   `;
 }
@@ -1612,38 +2059,51 @@ function render() {
   }
 
   const usage = state.usage || { limits: { projects: 3, parses: 5, generations: 5 }, used: { projects: 0, parses: 0, generations: 0 } };
+  const isAdminMode = state.mode === 'admin';
+  const isBuilderMode = state.mode === 'ui-builder';
 
   root.innerHTML = `
-    <div class="app-shell">
+    <div class="app-shell ${isAdminMode ? 'admin-app-shell' : ''}">
       <header class="topbar">
         <div class="brand">
           <div class="brand-mark">DM</div>
           <div>
-            <h1>DevMatrix</h1>
-            <p>Buat backend Laravel dari prompt dalam hitungan menit.</p>
+            <h1>${isAdminMode ? 'DevMatrix Admin' : 'DevMatrix'}</h1>
+            <p>${isAdminMode ? 'Manajemen member, payment, trial, dan membership.' : 'Buat Laravel API + frontend dari prompt dalam hitungan menit.'}</p>
           </div>
         </div>
         <div class="top-actions">
-          <div class="usage-strip">
+          ${isAdminMode ? '' : `<div class="usage-strip">
             ${usagePill('Project', usage.used.projects, usage.limits.projects)}
             ${usagePill('Parse', usage.used.parses, usage.limits.parses)}
             ${usagePill('Generate', usage.used.generations, usage.limits.generations)}
-          </div>
+          </div>`}
           ${themeToggleButton()}
-          ${state.user?.is_admin && state.user?.admin_verified ? '<button class="ghost-btn" type="button" data-action="admin-dashboard">Admin</button>' : ''}
+          ${state.user?.is_admin && state.user?.admin_verified && !isAdminMode ? '<button class="ghost-btn" type="button" data-action="admin-dashboard">Admin Console</button>' : ''}
+          ${isAdminMode ? '<button class="ghost-btn" type="button" data-action="member-workspace">Member Workspace</button>' : ''}
           <span class="mini-pill"><strong>${escapeHtml(state.user?.name || 'Demo')}</strong> ${escapeHtml(state.user?.plan || 'free')}</span>
           <button class="ghost-btn" type="button" data-action="logout">Logout</button>
         </div>
       </header>
-      <div class="layout">
-        ${renderSidebar()}
-        <main class="main-panel">
+      ${isAdminMode ? `
+      <div class="admin-layout">
+        <main class="main-panel admin-main-panel">
           ${renderNotice()}
-          ${state.mode === 'admin' ? renderAdminDashboard() : (state.mode === 'ui-builder' ? renderUiBuilder() : (state.mode === 'detail' && state.detail ? renderDetail() : renderCreateProject()))}
+          ${renderAdminDashboard()}
         </main>
-        ${renderRightPanel()}
       </div>
+      ` : `
+      <div class="layout ${isBuilderMode ? 'builder-workspace' : ''}">
+        ${renderSidebar()}
+        <main class="main-panel ${isBuilderMode ? 'builder-main-panel' : ''}">
+          ${renderNotice()}
+          ${state.mode === 'billing' ? renderBillingDashboard() : (state.mode === 'ui-builder' ? renderUiBuilder() : (state.mode === 'detail' && state.detail ? renderDetail() : renderCreateProject()))}
+        </main>
+        ${isBuilderMode ? '' : renderRightPanel()}
+      </div>
+      `}
       ${renderDesignerModal()}
+      ${renderLoadingOverlay()}
     </div>
   `;
 }
@@ -1657,7 +2117,7 @@ function renderSidebar() {
           <button class="icon-btn" type="button" data-action="new-project" title="Buat project baru">+</button>
         </div>
         <button class="admin-nav-btn" type="button" data-action="ui-builder">UI Builder</button>
-        ${state.user?.is_admin && state.user?.admin_verified ? '<button class="admin-nav-btn" type="button" data-action="admin-dashboard">Admin Console</button>' : ''}
+        <button class="admin-nav-btn" type="button" data-action="billing-dashboard">Billing & Membership</button>
         <div class="project-list">
           ${state.projects.length ? state.projects.map(renderProjectItem).join('') : '<div class="empty-state">Belum ada project. Mulai dari template sekolah, POS, atau inventory.</div>'}
         </div>
@@ -1680,24 +2140,62 @@ function renderProjectItem(project) {
   `;
 }
 
+function renderMemberFlow(current) {
+  const steps = [
+    ['create', '1', 'Pilih aplikasi', 'Template + stack'],
+    ['parse', '2', 'Parse requirement', 'Prompt jadi schema'],
+    ['schema', '3', 'Review schema', 'Entity + relasi'],
+    ['generate', '4', 'Generate app', 'Backend + frontend'],
+    ['launch', '5', 'Preview/deploy', 'Launch Center'],
+  ];
+  const order = steps.map(([key]) => key);
+  const currentIndex = Math.max(0, order.indexOf(current));
+
+  return `
+    <section class="flow-guide" aria-label="Alur member">
+      ${steps.map(([key, number, title, body], index) => `
+        <div class="flow-step ${index < currentIndex ? 'done' : ''} ${key === current ? 'active' : ''}">
+          <span>${number}</span>
+          <strong>${title}</strong>
+          <small>${body}</small>
+        </div>
+      `).join('')}
+    </section>
+  `;
+}
+
 function renderCreateProject() {
   const template = templates[state.selectedTemplate];
   const draft = projectDraft(template);
   return `
+    ${renderMemberFlow('create')}
     <section class="surface">
       <div class="hero-line">
         <div>
-          <h2>Backend Laravel baru</h2>
-          <p>DevMatrix membuat auth, RBAC, CRUD API, migration, seeder, database design, dan draft OpenAPI dari ProjectSchema yang bisa kamu review.</p>
+          <h2>Aplikasi full-stack baru</h2>
+          <p>DevMatrix membuat auth, RBAC, CRUD API, migration, seeder, database design, frontend starter, dan draft OpenAPI dari ProjectSchema yang bisa kamu review.</p>
         </div>
-        <span class="status-pill">90% launch track</span>
+        <span class="status-pill status-ready">XAMPP launch ready</span>
       </div>
 
       <form id="createForm">
-        <div class="template-row">
+        <div class="app-template-panel">
+          <div class="section-header">
+            <div>
+              <h2>Pilih aplikasi awal</h2>
+              <p class="muted small">Mulai dari katalog industri, lalu AI lokal akan menyesuaikan role, entity, fitur, dan stack.</p>
+            </div>
+            <span class="mini-pill">${Object.keys(templates).length} aplikasi</span>
+          </div>
+        <div class="template-row app-template-grid">
           ${Object.entries(templates).map(([key, item]) => `
-            <button class="template-btn ${key === state.selectedTemplate ? 'active' : ''}" type="button" data-template="${key}">${item.label}</button>
+            <button class="template-btn app-template-card ${key === state.selectedTemplate ? 'active' : ''}" type="button" data-template="${key}">
+              <span>${escapeHtml(item.category || 'Aplikasi')}</span>
+              <strong>${escapeHtml(item.label)}</strong>
+              <small>${escapeHtml(item.summary || item.name)}</small>
+            </button>
           `).join('')}
+        </div>
         </div>
 
         <div class="ai-studio">
@@ -1706,7 +2204,7 @@ function renderCreateProject() {
               <h2>AI Template Studio</h2>
               <p class="muted small">Customizer lokal buatan DevMatrix untuk merakit prompt dari template, role, entity, fitur, dan pilihan teknologi.</p>
             </div>
-            <span class="mini-pill">devmatrix-local-ai-v1</span>
+            <span class="mini-pill">devmatrix-local-ai-v3</span>
           </div>
           <div class="ai-grid">
             <label class="field">
@@ -1770,10 +2268,10 @@ function projectDraft(template) {
     template: state.selectedTemplate,
     name: template.name,
     prompt: template.prompt,
-    ai_audience: 'developer, founder, dan tim operasional',
-    ai_roles: '',
-    ai_entities: '',
-    ai_features: '',
+    ai_audience: template.audience || 'developer, founder, dan tim operasional',
+    ai_roles: (template.roles || []).join(', '),
+    ai_entities: (template.entities || []).join(', '),
+    ai_features: (template.features || []).join(', '),
     technology_options: normalizeTechnologyOptions()
   };
 }
@@ -1864,8 +2362,12 @@ function renderDetail() {
   const schema = currentSchema();
   const issues = schema ? schemaIssues(schema) : { errors: [] };
   const disableGenerate = !schema || issues.errors.length > 0 || state.busy;
+  const flowState = project.latest_generation?.status === 'done'
+    ? 'launch'
+    : (project.latest_generation ? 'generate' : (schema ? 'schema' : 'parse'));
 
   return `
+    ${renderMemberFlow(flowState)}
     <section class="surface">
       <div class="detail-header">
         <div class="detail-title">
@@ -1880,7 +2382,7 @@ function renderDetail() {
         </div>
         <div class="inline-controls">
           <button class="danger-btn" type="button" data-action="delete-project">Hapus</button>
-          <button class="btn" type="button" data-action="generate" ${disableGenerate ? 'disabled' : ''}>Generate Backend</button>
+          <button class="btn" type="button" data-action="generate" ${disableGenerate ? 'disabled' : ''}>Generate App</button>
         </div>
       </div>
 
@@ -1900,6 +2402,73 @@ function renderDetail() {
         <div class="empty-state">Project masih draft. Isi prompt minimal 30 karakter lalu parse requirement.</div>
       </section>
     `}
+    ${renderLaunchCenter(project)}
+  `;
+}
+
+function renderLaunchCenter(project) {
+  const generation = latestGeneration();
+  const deployments = project.deployments || [];
+  if (!generation || generation.status !== 'done') {
+    return `
+      <section class="surface launch-center">
+        <div class="section-header">
+          <div>
+            <h2>Launch Center</h2>
+            <p class="muted small">Generate backend + frontend dulu, lalu preview, deploy lokal XAMPP, atau siapkan handoff external.</p>
+          </div>
+          <span class="mini-pill">Menunggu generate</span>
+        </div>
+      </section>
+    `;
+  }
+
+  return `
+    <section class="surface launch-center">
+      <div class="section-header">
+        <div>
+          <h2>Launch Center</h2>
+          <p class="muted small">Preview website jadi, customize UI sebelum export, lalu one-click deploy sesuai target.</p>
+        </div>
+        <span class="status-pill status-ready">${generation.file_count || 0} files</span>
+      </div>
+      <div class="launch-actions">
+        <button class="ghost-btn" type="button" data-action="customize-ui-current">Customize UI</button>
+        ${deployButton(generation.id, 'preview', 'Deploy Preview')}
+        ${deployButton(generation.id, 'xampp_local', 'Deploy XAMPP Local')}
+        ${deployButton(generation.id, 'local_package', 'Local Package')}
+        ${deployButton(generation.id, 'docker', 'Docker')}
+        ${deployButton(generation.id, 'vercel', 'Vercel')}
+        ${deployButton(generation.id, 'cloudflare_pages', 'Cloudflare')}
+        ${deployButton(generation.id, 'vps', 'VPS')}
+      </div>
+      ${deployments.length ? `
+        <div class="deployment-list">
+          ${deployments.map(renderDeploymentItem).join('')}
+        </div>
+      ` : '<div class="empty-state">Belum ada deployment. Klik Deploy Preview untuk melihat website jadi.</div>'}
+    </section>
+  `;
+}
+
+function deployButton(generationId, target, label) {
+  return `<button class="ghost-btn" type="button" data-action="deploy-generation" data-generation-id="${escapeHtml(generationId)}" data-target="${target}" ${state.busy ? 'disabled' : ''}>${label}</button>`;
+}
+
+function renderDeploymentItem(deployment) {
+  const previewUrl = deployment.preview_url ? `${deployment.preview_url}` : '';
+  return `
+    <article class="deployment-item">
+      <div>
+        <strong>${escapeHtml(deployment.provider || deployment.target)}</strong>
+        <span>${escapeHtml(deployment.status)} / ${escapeHtml(deployment.created_at || '')}</span>
+      </div>
+      <div class="inline-controls">
+        ${previewUrl ? `<a class="btn" href="${previewUrl}" target="_blank" rel="noreferrer">Lihat Website</a>` : ''}
+        <span class="mini-pill">${escapeHtml(deployment.target)}</span>
+      </div>
+      ${deployment.instructions?.length ? `<ul>${deployment.instructions.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>` : ''}
+    </article>
   `;
 }
 
@@ -2124,6 +2693,9 @@ function renderUiBuilder() {
         </div>
         <span class="status-pill status-ready">${state.uiSelection.length} selected</span>
       </div>
+      <div class="actions-row">
+        <button class="btn" type="button" data-action="save-ui-blueprint">Simpan UI Blueprint</button>
+      </div>
       <div class="ui-builder-layout">
         <aside class="ui-builder-side">
           <strong>Kategori</strong>
@@ -2344,6 +2916,78 @@ function renderAdminDashboard() {
   `;
 }
 
+function renderBillingDashboard() {
+  const billing = state.billing || { plans: [], invoices: [], payments: [], user: state.user || {} };
+  const openInvoices = (billing.invoices || []).filter((invoice) => invoice.status === 'open');
+  const pendingPayments = (billing.payments || []).filter((payment) => payment.status === 'pending');
+
+  return `
+    <section class="surface billing-page">
+      <div class="section-header">
+        <div>
+          <h2>Billing & Membership</h2>
+          <p class="muted small">Kelola plan, invoice, dan pembayaran lokal DevMatrix Pay sebelum deploy/export.</p>
+        </div>
+        <span class="status-pill status-${escapeHtml(billing.user?.billing_status || 'trialing')}">${escapeHtml(billing.user?.billing_status || 'trialing')}</span>
+      </div>
+      <div class="metric-grid">
+        ${metric('Plan', billing.user?.plan || 'free')}
+        ${metric('Invoice open', openInvoices.length)}
+        ${metric('Pending pay', pendingPayments.length)}
+        ${metric('Gateway', 'Local')}
+      </div>
+      <div class="pricing-grid billing-plans">
+        ${(billing.plans || []).map((plan) => `
+          <article class="pricing-card">
+            <span class="mini-pill">${escapeHtml(plan.status || 'active')}</span>
+            <strong>${escapeHtml(plan.name)}</strong>
+            <h3>${Number(plan.resolved_monthly_price || 0) === 0 ? 'Rp 0' : `Rp ${Number(plan.resolved_monthly_price || 0).toLocaleString('id-ID')}`}</h3>
+            <p>${plan.project_limit} project, ${plan.parse_limit} parse, ${plan.generation_limit} generate per bulan.</p>
+            ${plan.id !== 'free' ? `<button class="ghost-btn" type="button" data-action="checkout-plan" data-plan-id="${escapeHtml(plan.id)}">Checkout DevMatrix Pay</button>` : '<span class="mini-pill">Plan default</span>'}
+          </article>
+        `).join('')}
+      </div>
+      <div class="billing-grid">
+        <section>
+          <h3>Invoice</h3>
+          ${billing.invoices?.length ? billing.invoices.map(renderInvoiceItem).join('') : '<div class="empty-state">Belum ada invoice.</div>'}
+        </section>
+        <section>
+          <h3>Pembayaran</h3>
+          ${billing.payments?.length ? billing.payments.map(renderPaymentItem).join('') : '<div class="empty-state">Belum ada pembayaran.</div>'}
+        </section>
+      </div>
+    </section>
+  `;
+}
+
+function renderInvoiceItem(invoice) {
+  return `
+    <article class="billing-row">
+      <div>
+        <strong>${escapeHtml(invoice.invoice_no || invoice.id)}</strong>
+        <span>${escapeHtml(invoice.status || '-')} / due ${escapeHtml(invoice.due_at || '-')}</span>
+      </div>
+      <span class="mini-pill">Rp ${Number(invoice.amount || 0).toLocaleString('id-ID')}</span>
+    </article>
+  `;
+}
+
+function renderPaymentItem(payment) {
+  return `
+    <article class="billing-row">
+      <div>
+        <strong>${escapeHtml(payment.provider || 'DevMatrix Pay')}</strong>
+        <span>${escapeHtml(payment.status || '-')} / ${escapeHtml(payment.checkout_code || '-')}</span>
+      </div>
+      <div class="inline-controls">
+        <span class="mini-pill">Rp ${Number(payment.amount || 0).toLocaleString('id-ID')}</span>
+        ${payment.status === 'pending' ? `<button class="btn" type="button" data-action="pay-payment" data-payment-id="${escapeHtml(payment.id)}">Bayar Lokal</button>` : ''}
+      </div>
+    </article>
+  `;
+}
+
 function adminTab(name, label) {
   return `<button class="tab ${state.adminTab === name ? 'active' : ''}" type="button" data-admin-tab="${name}">${label}</button>`;
 }
@@ -2420,21 +3064,36 @@ function renderAdminActiveTab(payload, totals) {
   if (state.adminTab === 'payments') {
     return `
       <div class="metric-grid admin-metrics">
-        ${metric('Paid', totals.paid || 0)}
+        ${metric('Revenue', `Rp ${Number(totals.revenue_paid || 0).toLocaleString('id-ID')}`)}
+        ${metric('Open invoice', `Rp ${Number(totals.open_invoice_amount || 0).toLocaleString('id-ID')}`)}
+        ${metric('Payments', payload.payments?.length || 0)}
         ${metric('Pending', totals.pending_payment || 0)}
-        ${metric('Rows', payload.payments?.length || 0)}
-        ${metric('Trialing', totals.trialing || 0)}
       </div>
-      ${(payload.payments || []).length ? `
+      ${(payload.invoices || []).length ? `
+        <h3>Invoice</h3>
         <div class="admin-table">
-          ${payload.payments.map((payment) => `
+          ${payload.invoices.map((invoice) => `
             <article class="admin-member compact">
-              <div><strong>${escapeHtml(payment.invoice_no || payment.id)}</strong><span>${escapeHtml(payment.status || '-')}</span></div>
-              <span class="mini-pill">Rp ${Number(payment.amount || 0).toLocaleString('id-ID')}</span>
+              <div><strong>${escapeHtml(invoice.invoice_no || invoice.id)}</strong><span>${escapeHtml(invoice.member_email || '-')} / ${escapeHtml(invoice.status || '-')} / ${escapeHtml(invoice.plan_id || '-')}</span></div>
+              <span class="mini-pill">Rp ${Number(invoice.amount || 0).toLocaleString('id-ID')}</span>
             </article>
           `).join('')}
         </div>
-      ` : '<div class="empty-state">Belum ada pembayaran nyata. Modul ini siap untuk integrasi payment gateway nanti.</div>'}
+      ` : '<div class="empty-state">Belum ada invoice.</div>'}
+      ${(payload.payments || []).length ? `
+        <h3 style="margin-top:14px;">Pembayaran</h3>
+        <div class="admin-table">
+          ${payload.payments.map((payment) => `
+            <article class="admin-member compact">
+              <div><strong>${escapeHtml(payment.checkout_code || payment.id)}</strong><span>${escapeHtml(payment.member_email || '-')} / ${escapeHtml(payment.status || '-')} / ${escapeHtml(payment.provider || '-')}</span></div>
+              <div class="payment-admin-actions">
+                <span class="mini-pill">Rp ${Number(payment.amount || 0).toLocaleString('id-ID')}</span>
+                ${adminPaymentActions(payment)}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      ` : ''}
     `;
   }
 
@@ -2442,8 +3101,8 @@ function renderAdminActiveTab(payload, totals) {
     <div class="metric-grid admin-metrics">
       ${metric('Members', totals.members || 0)}
       ${metric('Trialing', totals.trialing || 0)}
-      ${metric('Projects', totals.projects || 0)}
-      ${metric('Generations', totals.generations || 0)}
+      ${metric('Revenue', `Rp ${Number(totals.revenue_paid || 0).toLocaleString('id-ID')}`)}
+      ${metric('Open invoice', `Rp ${Number(totals.open_invoice_amount || 0).toLocaleString('id-ID')}`)}
     </div>
     <div class="admin-overview-grid">
       ${adminOpsCard('Member management', 'Kelola akun, status aktif/pause, plan, dan pemakaian tester.')}
@@ -2452,6 +3111,26 @@ function renderAdminActiveTab(payload, totals) {
       ${adminOpsCard('Payment readiness', 'Siapkan status billing, pending payment, invoice, dan integrasi gateway berikutnya.')}
     </div>
   `;
+}
+
+function adminPaymentActions(payment) {
+  const id = escapeHtml(payment.id || '');
+  const status = payment.status || 'pending';
+  const buttons = [];
+  if (['pending', 'manual_review', 'failed'].includes(status)) {
+    buttons.push(`<button class="ghost-btn compact-btn" type="button" data-action="admin-set-payment-status" data-payment-id="${id}" data-status="paid">Konfirmasi paid</button>`);
+  }
+  if (status === 'pending') {
+    buttons.push(`<button class="ghost-btn compact-btn" type="button" data-action="admin-set-payment-status" data-payment-id="${id}" data-status="manual_review">Review</button>`);
+  }
+  if (['pending', 'manual_review'].includes(status)) {
+    buttons.push(`<button class="ghost-btn compact-btn" type="button" data-action="admin-set-payment-status" data-payment-id="${id}" data-status="failed">Gagal</button>`);
+  }
+  if (status === 'paid') {
+    buttons.push(`<button class="ghost-btn compact-btn" type="button" data-action="admin-set-payment-status" data-payment-id="${id}" data-status="refunded">Refund</button>`);
+  }
+
+  return buttons.join('');
 }
 
 function adminOpsCard(title, body) {
@@ -2540,20 +3219,25 @@ function renderBetaStats() {
   const stats = state.stats;
   if (!stats) {
     return `
-      <section class="right-section">
-        <h3>Beta status</h3>
-        <p class="small">Belum ada aktivitas.</p>
+      <section class="right-section beta-status-card">
+        <div class="beta-status-head">
+          <h3>Beta status</h3>
+          <span class="status-pill status-draft">0%</span>
+        </div>
+        <p class="small beta-status-copy">Belum ada aktivitas.</p>
+        <div class="beta-meter" aria-hidden="true"><span style="width: 0%;"></span></div>
       </section>
     `;
   }
 
   return `
-    <section class="right-section">
-      <div class="row-between">
+    <section class="right-section beta-status-card">
+      <div class="beta-status-head">
         <h3>Beta status</h3>
         <span class="status-pill status-ready">${stats.beta_readiness.score}%</span>
       </div>
-      <p class="small">${escapeHtml(stats.beta_readiness.message)}</p>
+      <p class="small beta-status-copy">${escapeHtml(stats.beta_readiness.message)}</p>
+      <div class="beta-meter" aria-hidden="true"><span style="width: ${Math.max(0, Math.min(100, Number(stats.beta_readiness.score) || 0))}%;"></span></div>
       <div class="mini-metrics">
         <span><strong>${stats.counts.projects}</strong> project</span>
         <span><strong>${stats.counts.schemas}</strong> schema</span>
@@ -2682,6 +3366,26 @@ function renderFileTree(nodes) {
 function renderNotice() {
   if (!state.notice) return '';
   return `<div class="notice ${state.notice.type === 'error' ? 'error' : ''}">${escapeHtml(state.notice.text)}</div>`;
+}
+
+function renderLoadingOverlay() {
+  if (!state.busy) return '';
+  return `
+    <div class="loading-overlay" role="status" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div>
+          <strong>Memproses request</strong>
+          <span>DevMatrix sedang menyiapkan data dan menjaga layout tetap stabil.</span>
+        </div>
+        <div class="loading-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function usagePill(label, used, limit) {

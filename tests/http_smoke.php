@@ -81,8 +81,30 @@ assertTrue(isset($files['data']['previews']['routes/api.php']), 'Preview routes/
 assertTrue(isset($files['data']['previews']['docs/technology-profile.md']), 'Preview technology profile tidak ada.');
 assertTrue(isset($files['data']['previews']['frontend/src/App.jsx']), 'Preview frontend App.jsx tidak ada.');
 
+$deploy = request('POST', "$baseUrl/generations/$generationId/deploy", [
+    'target' => 'preview',
+], $token);
+assertTrue(($deploy['data']['deployment']['status'] ?? null) === 'deployed', 'One-click preview deploy gagal.');
+
 $stats = request('GET', "$baseUrl/stats/me", null, $token);
 assertTrue(($stats['data']['counts']['generation_done'] ?? 0) >= 1, 'Stats tidak mencatat generation done.');
+
+$checkout = request('POST', "$baseUrl/billing/checkout", [
+    'plan_id' => 'pro',
+    'method' => 'devmatrix_pay_local',
+], $token);
+$paymentId = (string) ($checkout['data']['payment']['id'] ?? '');
+assertTrue($paymentId !== '', 'Checkout DevMatrix Pay tidak mengembalikan payment id.');
+$paid = request('POST', "$baseUrl/payments/$paymentId/pay", [
+    'reference' => 'HTTP-SMOKE',
+], $token);
+assertTrue(($paid['data']['payment']['status'] ?? null) === 'paid', 'Pembayaran lokal tidak paid.');
+$adminCheckout = request('POST', "$baseUrl/billing/checkout", [
+    'plan_id' => 'team',
+    'method' => 'manual_transfer',
+], $token);
+$adminPaymentId = (string) ($adminCheckout['data']['payment']['id'] ?? '');
+assertTrue($adminPaymentId !== '', 'Checkout untuk verifikasi admin tidak mengembalikan payment id.');
 
 $regularAdminLogin = request('POST', "$baseUrl/auth/login", [
     'email' => 'demo@devmatrix.local',
@@ -108,6 +130,11 @@ $adminLogin = request('POST', "$baseUrl/auth/admin-login", [
 $adminToken = (string) ($adminLogin['data']['token'] ?? '');
 $members = request('GET', "$baseUrl/admin/members", null, $adminToken);
 assertTrue(($members['data']['totals']['members'] ?? 0) >= 1, 'Admin members tidak mengembalikan daftar member.');
+$adminPaid = request('PATCH', "$baseUrl/admin/payments/$adminPaymentId", [
+    'status' => 'paid',
+    'reference' => 'ADMIN-SMOKE',
+], $adminToken);
+assertTrue(($adminPaid['data']['payment']['status'] ?? null) === 'paid', 'Admin gagal mengonfirmasi pembayaran.');
 $plan = request('PATCH', "$baseUrl/admin/plans/pro", [
     'monthly_price' => 99000,
     'project_limit' => 30,
@@ -122,7 +149,7 @@ request('POST', "$baseUrl/auth/logout", null, $token);
 $revoked = request('GET', "$baseUrl/auth/me", null, $token, false);
 assertTrue(($revoked['status'] ?? 0) === 401, 'Token belum dicabut setelah logout.');
 
-echo "HTTP smoke selesai: AI v3, frontend generator, admin MFA, plan pricing, register, parse, validate, generate, stats, logout lulus.\n";
+echo "HTTP smoke selesai: AI v3, frontend generator, one-click deploy, DevMatrix Pay, admin MFA, plan pricing, register, parse, validate, generate, stats, logout lulus.\n";
 
 function request(string $method, string $url, ?array $body = null, ?string $token = null, bool $expectSuccess = true): array
 {

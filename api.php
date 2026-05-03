@@ -72,6 +72,9 @@ try {
                 'admin_console_membership_trial_payment',
                 'ui_builder_component_library',
                 'theme_animation',
+                'one_click_deploy',
+                'local_xampp_preview_deploy',
+                'devmatrix_pay_gateway',
                 'download',
                 'feedback',
             ],
@@ -165,6 +168,21 @@ try {
         ApiResponse::success(['user' => public_user($user), 'token' => $token], 'Login admin berhasil.');
     }
 
+    if (count($segments) === 3 && $segments[0] === 'deployments' && $segments[2] === 'preview' && $method === 'GET') {
+        $previewUser = $store->userByToken((string) ($_GET['token'] ?? bearer_token() ?? ''));
+        if (!$previewUser) {
+            ApiResponse::error('UNAUTHORIZED', 'Token preview tidak valid.', [], 401);
+        }
+        $deployment = $store->find('deployments', $segments[1]);
+        if (!$deployment || ($deployment['user_id'] ?? null) !== $previewUser['id']) {
+            ApiResponse::error('FORBIDDEN', 'Preview deployment tidak tersedia.', [], 403);
+        }
+
+        header('Content-Type: text/html; charset=utf-8');
+        echo deployment_preview_html($store, $deployment);
+        exit;
+    }
+
     $user = require_user($store);
 
     if ($method === 'POST' && $path === 'auth/logout') {
@@ -188,6 +206,89 @@ try {
 
     if ($method === 'GET' && $path === 'stats/me') {
         ApiResponse::success(user_stats_payload($store, (string) $user['id']), 'OK');
+    }
+
+    if ($method === 'GET' && $path === 'billing/me') {
+        ApiResponse::success(billing_payload($store, $user), 'OK');
+    }
+
+    if ($method === 'POST' && $path === 'billing/checkout') {
+        $planId = (string) ($body['plan_id'] ?? 'pro');
+        $plan = $store->find('membership_plans', $planId);
+        if (!$plan || $planId === 'free') {
+            ApiResponse::error('VALIDATION_ERROR', 'Plan membership tidak valid untuk checkout.', [], 422);
+        }
+        $amount = plan_amount($plan);
+        $invoice = $store->insert('invoices', [
+            'id' => dmx_uuid(),
+            'invoice_no' => 'DMX-' . gmdate('Ymd') . '-' . strtoupper(substr(str_replace('-', '', dmx_uuid()), 0, 6)),
+            'user_id' => $user['id'],
+            'plan_id' => $planId,
+            'amount' => $amount,
+            'currency' => 'IDR',
+            'status' => 'open',
+            'due_at' => gmdate('c', time() + (60 * 60 * 24 * 7)),
+            'created_at' => dmx_now(),
+        ]);
+        $payment = $store->insert('payments', [
+            'id' => dmx_uuid(),
+            'invoice_id' => $invoice['id'],
+            'user_id' => $user['id'],
+            'plan_id' => $planId,
+            'provider' => 'devmatrix_pay_local',
+            'method' => (string) ($body['method'] ?? 'devmatrix_wallet'),
+            'amount' => $amount,
+            'currency' => 'IDR',
+            'status' => 'pending',
+            'checkout_code' => strtoupper(substr(hash('sha256', $invoice['id'] . dmx_now()), 0, 10)),
+            'created_at' => dmx_now(),
+        ]);
+        $store->update('users', (string) $user['id'], [
+            'billing_status' => 'pending',
+            'membership_status' => 'trial',
+            'updated_at' => dmx_now(),
+        ]);
+        $store->audit((string) $user['id'], 'checkout_created', 'payment', (string) $payment['id'], ['plan_id' => $planId]);
+        ApiResponse::success([
+            'invoice' => $invoice,
+            'payment' => $payment,
+            'gateway' => 'DevMatrix Pay Local',
+            'instructions' => local_payment_instructions($payment),
+        ], 'Checkout DevMatrix Pay dibuat.', 201);
+    }
+
+    if (count($segments) === 3 && $segments[0] === 'payments' && $segments[2] === 'pay' && $method === 'POST') {
+        $payment = $store->find('payments', $segments[1]);
+        if (!$payment || ($payment['user_id'] ?? null) !== $user['id']) {
+            ApiResponse::error('FORBIDDEN', 'Pembayaran tidak ditemukan.', [], 403);
+        }
+        if (($payment['status'] ?? null) === 'paid') {
+            ApiResponse::success(['payment' => $payment], 'Pembayaran sudah lunas.');
+        }
+        $invoice = $store->find('invoices', (string) ($payment['invoice_id'] ?? ''));
+        $planId = (string) ($payment['plan_id'] ?? 'pro');
+        $paid = $store->update('payments', (string) $payment['id'], [
+            'status' => 'paid',
+            'paid_at' => dmx_now(),
+            'reference' => trim((string) ($body['reference'] ?? 'LOCAL-' . strtoupper(substr(dmx_uuid(), 0, 8)))),
+            'updated_at' => dmx_now(),
+        ]);
+        if ($invoice) {
+            $store->update('invoices', (string) $invoice['id'], [
+                'status' => 'paid',
+                'paid_at' => dmx_now(),
+                'updated_at' => dmx_now(),
+            ]);
+        }
+        $store->update('users', (string) $user['id'], [
+            'plan' => $planId,
+            'membership_status' => 'active',
+            'billing_status' => 'paid',
+            'next_billing_at' => gmdate('c', time() + (60 * 60 * 24 * 30)),
+            'updated_at' => dmx_now(),
+        ]);
+        $store->audit((string) $user['id'], 'payment_paid_local', 'payment', (string) $payment['id'], ['plan_id' => $planId]);
+        ApiResponse::success(['payment' => $paid], 'Pembayaran DevMatrix Pay berhasil disimulasikan.');
     }
 
     if ($method === 'GET' && $path === 'admin/members') {
@@ -248,6 +349,83 @@ try {
         $updated = $store->update('membership_plans', (string) $plan['id'], $changes);
         $store->audit((string) $user['id'], 'admin_plan_updated', 'membership_plan', (string) $plan['id'], $changes);
         ApiResponse::success($updated ?: $plan, 'Plan membership berhasil diperbarui.');
+    }
+
+    if (count($segments) === 3 && $segments[0] === 'admin' && $segments[1] === 'payments' && $method === 'PATCH') {
+        require_admin($user);
+        $payment = $store->find('payments', $segments[2]);
+        if (!$payment) {
+            ApiResponse::error('NOT_FOUND', 'Pembayaran tidak ditemukan.', [], 404);
+        }
+
+        $status = (string) ($body['status'] ?? 'manual_review');
+        if (!in_array($status, ['pending', 'manual_review', 'paid', 'failed', 'refunded'], true)) {
+            ApiResponse::error('VALIDATION_ERROR', 'Status pembayaran tidak valid.', ['status' => 'invalid'], 422);
+        }
+
+        $reference = trim((string) ($body['reference'] ?? 'ADMIN-' . strtoupper(substr(dmx_uuid(), 0, 8))));
+        $changes = [
+            'status' => $status,
+            'reference' => $reference,
+            'verified_by' => $user['id'],
+            'verified_at' => dmx_now(),
+            'updated_at' => dmx_now(),
+        ];
+        if ($status === 'paid') {
+            $changes['paid_at'] = dmx_now();
+        }
+        $updatedPayment = $store->update('payments', (string) $payment['id'], $changes);
+
+        $invoice = $store->find('invoices', (string) ($payment['invoice_id'] ?? ''));
+        if ($invoice) {
+            $invoiceStatus = match ($status) {
+                'paid' => 'paid',
+                'refunded' => 'refunded',
+                default => 'open',
+            };
+            $invoiceChanges = [
+                'status' => $invoiceStatus,
+                'updated_at' => dmx_now(),
+            ];
+            if ($status === 'paid') {
+                $invoiceChanges['paid_at'] = dmx_now();
+            }
+            $store->update('invoices', (string) $invoice['id'], $invoiceChanges);
+        }
+
+        $member = $store->find('users', (string) ($payment['user_id'] ?? ''));
+        if ($member) {
+            $memberChanges = ['updated_at' => dmx_now()];
+            if ($status === 'paid') {
+                $memberChanges += [
+                    'plan' => (string) ($payment['plan_id'] ?? $member['plan'] ?? 'pro'),
+                    'membership_status' => 'active',
+                    'billing_status' => 'paid',
+                    'next_billing_at' => gmdate('c', time() + (60 * 60 * 24 * 30)),
+                ];
+            } elseif ($status === 'failed') {
+                $memberChanges += [
+                    'membership_status' => 'past_due',
+                    'billing_status' => 'failed',
+                ];
+            } elseif ($status === 'refunded') {
+                $memberChanges += [
+                    'membership_status' => 'cancelled',
+                    'billing_status' => 'failed',
+                ];
+            } elseif ($status === 'manual_review') {
+                $memberChanges['billing_status'] = 'manual_review';
+            } else {
+                $memberChanges['billing_status'] = 'pending';
+            }
+            $store->update('users', (string) $member['id'], $memberChanges);
+        }
+
+        $store->audit((string) $user['id'], 'admin_payment_updated', 'payment', (string) $payment['id'], [
+            'status' => $status,
+            'member_id' => $payment['user_id'] ?? null,
+        ]);
+        ApiResponse::success(['payment' => $updatedPayment], 'Status pembayaran berhasil diperbarui.');
     }
 
     if ($method === 'GET' && $path === 'projects') {
@@ -587,6 +765,49 @@ try {
         ]);
     }
 
+    if (count($segments) === 3 && $segments[0] === 'generations' && $segments[2] === 'deploy' && $method === 'POST') {
+        $generation = require_generation($store, $user, $segments[1]);
+        if (($generation['status'] ?? null) !== 'done') {
+            ApiResponse::error('DEPLOY_NOT_READY', 'Generate harus selesai sebelum deploy.', [], 409);
+        }
+        $target = (string) ($body['target'] ?? 'preview');
+        $allowedTargets = ['preview', 'xampp_local', 'local_package', 'docker', 'vercel', 'cloudflare_pages', 'vps'];
+        if (!in_array($target, $allowedTargets, true)) {
+            ApiResponse::error('VALIDATION_ERROR', 'Target deploy tidak valid.', [], 422);
+        }
+        $project = $store->find('projects', (string) ($generation['project_id'] ?? ''));
+        $deploymentId = dmx_uuid();
+        $deploymentDir = DMX_DEPLOYMENTS . '/' . $deploymentId;
+        if (!is_dir($deploymentDir)) {
+            mkdir($deploymentDir, 0775, true);
+        }
+        $deployment = [
+            'id' => $deploymentId,
+            'user_id' => $user['id'],
+            'project_id' => $generation['project_id'],
+            'generation_id' => $generation['id'],
+            'target' => $target,
+            'status' => in_array($target, ['preview', 'xampp_local', 'local_package'], true) ? 'deployed' : 'manual_ready',
+            'provider' => deployment_provider_name($target),
+            'preview_path' => $deploymentDir . '/index.html',
+            'preview_url' => 'api/v1/deployments/' . $deploymentId . '/preview?token=' . urlencode((string) bearer_token()),
+            'local_path' => $deploymentDir,
+            'instructions' => deployment_instructions($target, $deploymentDir),
+            'created_at' => dmx_now(),
+        ];
+        file_put_contents($deployment['preview_path'], deployment_preview_html($store, $deployment));
+        $deployment = $store->insert('deployments', $deployment);
+        $store->audit((string) $user['id'], 'one_click_deploy_created', 'deployment', (string) $deployment['id'], ['target' => $target]);
+
+        ApiResponse::success(['deployment' => $deployment], 'One-click deployment selesai.', 201);
+    }
+
+    if (count($segments) === 2 && $segments[0] === 'deployments' && $method === 'GET') {
+        $deployment = require_deployment($store, $user, $segments[1]);
+        $deployment['preview_url'] = 'api/v1/deployments/' . $deployment['id'] . '/preview?token=' . urlencode((string) bearer_token());
+        ApiResponse::success($deployment, 'OK');
+    }
+
     if (count($segments) === 3 && $segments[0] === 'generations' && $segments[2] === 'download' && $method === 'GET') {
         $generation = require_generation($store, $user, $segments[1]);
         if (($generation['status'] ?? null) !== 'done' || empty($generation['zip_file_path']) || !is_file((string) $generation['zip_file_path'])) {
@@ -766,9 +987,59 @@ function readiness_checks(): array
         'storage_writable' => is_writable(DMX_STORAGE),
         'generated_directory_exists' => is_dir(DMX_GENERATED),
         'generated_writable' => is_writable(DMX_GENERATED),
+        'deployments_directory_exists' => is_dir(DMX_DEPLOYMENTS),
+        'deployments_writable' => is_writable(DMX_DEPLOYMENTS),
         'project_schema_contract_exists' => is_file(DMX_ROOT . '/project-schema-v1.schema.json'),
         'golden_cases_fixture_exists' => is_file(DMX_ROOT . '/fixtures/golden-cases/golden-cases.json'),
         'platform_docs_exist' => is_file(DMX_ROOT . '/docs/platform-openapi.yaml'),
+    ];
+}
+
+function plan_amount(array $plan): int
+{
+    if (($plan['monthly_price'] ?? null) !== null) {
+        return max(0, (int) $plan['monthly_price']);
+    }
+
+    return match ((string) ($plan['id'] ?? 'pro')) {
+        'team' => 299000,
+        'pro' => 99000,
+        default => 0,
+    };
+}
+
+function local_payment_instructions(array $payment): array
+{
+    return [
+        'gateway' => 'DevMatrix Pay Local',
+        'checkout_code' => $payment['checkout_code'] ?? null,
+        'message' => 'Gateway lokal untuk testing XAMPP. Klik Bayar dari member area untuk mensimulasikan pembayaran lunas.',
+        'safety' => 'Tidak memproses uang sungguhan dan tidak terhubung ke bank/payment provider.',
+    ];
+}
+
+function billing_payload(Store $store, array $user): array
+{
+    $userId = (string) $user['id'];
+    $invoices = array_values(array_filter($store->all('invoices'), static fn (array $invoice): bool => ($invoice['user_id'] ?? null) === $userId));
+    $payments = array_values(array_filter($store->all('payments'), static fn (array $payment): bool => ($payment['user_id'] ?? null) === $userId));
+    usort($invoices, static fn (array $a, array $b): int => strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? '')));
+    usort($payments, static fn (array $a, array $b): int => strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? '')));
+
+    return [
+        'user' => public_user($user),
+        'plans' => array_map(static function (array $plan): array {
+            $plan['resolved_monthly_price'] = plan_amount($plan);
+
+            return $plan;
+        }, $store->all('membership_plans')),
+        'invoices' => $invoices,
+        'payments' => $payments,
+        'gateway' => [
+            'name' => 'DevMatrix Pay Local',
+            'mode' => 'local_simulation',
+            'ready_for_xampp' => true,
+        ],
     ];
 }
 
@@ -1002,6 +1273,104 @@ function local_ai_blueprint(string $template, string $audience, array $features,
             'features' => ['invoice aging', 'expense approval', 'cashflow forecast', 'tax notes'],
             'samples' => ['Invoice overdue', 'Expense travel', 'Cashflow bulan ini'],
         ],
+        'restaurant' => [
+            'keywords' => ['restaurant', 'restoran', 'cafe', 'f&b', 'kitchen'],
+            'roles' => ['owner', 'cashier', 'waiter', 'kitchen'],
+            'entities' => ['menus', 'tables', 'orders', 'order_items', 'kitchen_tickets', 'payments', 'reservations'],
+            'features' => ['table order', 'kitchen ticket status', 'daily revenue', 'menu availability'],
+            'samples' => ['Order meja 7', 'Kitchen ticket pending', 'Pembayaran split bill'],
+        ],
+        'hotel' => [
+            'keywords' => ['hotel', 'guest house', 'room', 'housekeeping'],
+            'roles' => ['admin', 'front_desk', 'housekeeping', 'guest'],
+            'entities' => ['rooms', 'guests', 'reservations', 'check_ins', 'housekeeping_tasks', 'invoices', 'payments'],
+            'features' => ['room availability', 'check-in flow', 'housekeeping board', 'guest invoice'],
+            'samples' => ['Room deluxe available', 'Check-in tamu', 'Housekeeping pending'],
+        ],
+        'lms' => [
+            'keywords' => ['lms', 'course', 'lesson', 'quiz', 'learning'],
+            'roles' => ['admin', 'instructor', 'student'],
+            'entities' => ['courses', 'lessons', 'enrollments', 'quizzes', 'assignments', 'certificates'],
+            'features' => ['progress tracking', 'quiz grading', 'certificate generation', 'lesson publishing'],
+            'samples' => ['Course Laravel dasar', 'Quiz selesai', 'Certificate issued'],
+        ],
+        'helpdesk' => [
+            'keywords' => ['helpdesk', 'ticket', 'support', 'sla'],
+            'roles' => ['admin', 'support_manager', 'agent', 'customer'],
+            'entities' => ['tickets', 'customers', 'agents', 'sla_policies', 'ticket_comments', 'knowledge_articles'],
+            'features' => ['SLA tracking', 'assignment queue', 'knowledge base', 'ticket escalation'],
+            'samples' => ['Ticket billing issue', 'SLA hampir lewat', 'Artikel troubleshooting'],
+        ],
+        'real_estate' => [
+            'keywords' => ['real_estate', 'real estate', 'property', 'listing', 'agent'],
+            'roles' => ['admin', 'agent', 'buyer', 'seller'],
+            'entities' => ['properties', 'listings', 'agents', 'leads', 'viewings', 'offers'],
+            'features' => ['listing approval', 'viewing schedule', 'lead capture', 'offer tracking'],
+            'samples' => ['Listing rumah aktif', 'Viewing terjadwal', 'Offer negotiation'],
+        ],
+        'gym' => [
+            'keywords' => ['gym', 'fitness', 'trainer', 'membership'],
+            'roles' => ['admin', 'trainer', 'member'],
+            'entities' => ['members', 'packages', 'attendances', 'trainers', 'class_schedules', 'payments'],
+            'features' => ['membership expiry', 'class booking', 'attendance tracking', 'trainer schedule'],
+            'samples' => ['Member aktif', 'Kelas yoga', 'Pembayaran paket bulanan'],
+        ],
+        'logistics' => [
+            'keywords' => ['logistics', 'logistik', 'shipment', 'delivery', 'driver'],
+            'roles' => ['admin', 'dispatcher', 'driver', 'customer'],
+            'entities' => ['shipments', 'packages', 'drivers', 'vehicles', 'routes', 'tracking_events'],
+            'features' => ['tracking status', 'driver assignment', 'delivery proof', 'route planning'],
+            'samples' => ['Shipment in transit', 'Driver assigned', 'Proof of delivery'],
+        ],
+        'rental' => [
+            'keywords' => ['rental', 'sewa', 'asset booking', 'deposit'],
+            'roles' => ['admin', 'operator', 'customer'],
+            'entities' => ['assets', 'customers', 'rental_bookings', 'contracts', 'inspections', 'invoices', 'payments'],
+            'features' => ['availability calendar', 'deposit tracking', 'return inspection', 'contract status'],
+            'samples' => ['Asset available', 'Deposit paid', 'Return inspection'],
+        ],
+        'event' => [
+            'keywords' => ['event', 'ticketing', 'attendee', 'check-in', 'promo'],
+            'roles' => ['admin', 'organizer', 'staff', 'attendee'],
+            'entities' => ['events', 'tickets', 'attendees', 'orders', 'check_ins', 'promo_codes'],
+            'features' => ['QR check-in', 'ticket quota', 'promo rules', 'attendee list'],
+            'samples' => ['Ticket VIP', 'Check-in valid', 'Promo early bird'],
+        ],
+        'nonprofit' => [
+            'keywords' => ['nonprofit', 'donasi', 'donation', 'campaign', 'fundraiser'],
+            'roles' => ['admin', 'campaign_manager', 'donor'],
+            'entities' => ['campaigns', 'donors', 'donations', 'payouts', 'campaign_updates', 'receipts'],
+            'features' => ['donation receipt', 'campaign progress', 'payout approval', 'donor history'],
+            'samples' => ['Campaign pendidikan', 'Donasi masuk', 'Receipt terkirim'],
+        ],
+        'library' => [
+            'keywords' => ['library', 'perpustakaan', 'book', 'loan', 'fine'],
+            'roles' => ['admin', 'librarian', 'member'],
+            'entities' => ['books', 'members', 'loans', 'returns', 'fines', 'reservations'],
+            'features' => ['loan due date', 'fine calculation', 'book reservation', 'member history'],
+            'samples' => ['Book borrowed', 'Fine overdue', 'Reservation waiting'],
+        ],
+        'manufacturing' => [
+            'keywords' => ['manufacturing', 'pabrik', 'production', 'work order', 'qc'],
+            'roles' => ['admin', 'production_manager', 'operator', 'qc'],
+            'entities' => ['work_orders', 'bill_of_materials', 'materials', 'production_batches', 'quality_checks', 'downtimes'],
+            'features' => ['work order tracking', 'material usage', 'quality check', 'downtime log'],
+            'samples' => ['Work order berjalan', 'Material issued', 'QC passed'],
+        ],
+        'repair_service' => [
+            'keywords' => ['repair_service', 'repair', 'service center', 'technician'],
+            'roles' => ['admin', 'technician', 'customer'],
+            'entities' => ['customers', 'devices', 'service_tickets', 'technicians', 'parts', 'invoices'],
+            'features' => ['repair status', 'spare part usage', 'customer notification', 'service invoice'],
+            'samples' => ['Ticket diagnosis', 'Part replaced', 'Invoice service'],
+        ],
+        'pharmacy' => [
+            'keywords' => ['pharmacy', 'apotek', 'medicine', 'prescription', 'obat'],
+            'roles' => ['admin', 'pharmacist', 'cashier'],
+            'entities' => ['medicines', 'medicine_batches', 'prescriptions', 'sales', 'suppliers', 'expiry_alerts'],
+            'features' => ['expiry tracking', 'batch stock', 'prescription sale', 'supplier reorder'],
+            'samples' => ['Batch hampir expired', 'Prescription sale', 'Stock reorder'],
+        ],
     ];
     $selected = null;
     foreach ($domainKnowledge as $domain => $knowledge) {
@@ -1084,6 +1453,8 @@ function admin_members_payload(Store $store): array
         'trialing' => 0,
         'paid' => 0,
         'pending_payment' => 0,
+        'revenue_paid' => 0,
+        'open_invoice_amount' => 0,
         'projects' => 0,
         'schemas' => 0,
         'generations' => 0,
@@ -1138,10 +1509,43 @@ function admin_members_payload(Store $store): array
         $totals['downloads'] += (int) ($usage['download_count'] ?? 0);
     }
 
+    foreach ($store->all('payments') as $payment) {
+        if (($payment['status'] ?? null) === 'paid') {
+            $totals['revenue_paid'] += (int) ($payment['amount'] ?? 0);
+        }
+    }
+    foreach ($store->all('invoices') as $invoice) {
+        if (($invoice['status'] ?? null) === 'open') {
+            $totals['open_invoice_amount'] += (int) ($invoice['amount'] ?? 0);
+        }
+    }
+
+    $usersById = [];
+    foreach ($store->all('users') as $user) {
+        $usersById[(string) ($user['id'] ?? '')] = $user;
+    }
+    $payments = array_map(static function (array $payment) use ($usersById): array {
+        $member = $usersById[(string) ($payment['user_id'] ?? '')] ?? [];
+        $payment['member_name'] = $member['name'] ?? 'Member';
+        $payment['member_email'] = $member['email'] ?? '-';
+
+        return $payment;
+    }, $store->all('payments'));
+    $invoices = array_map(static function (array $invoice) use ($usersById): array {
+        $member = $usersById[(string) ($invoice['user_id'] ?? '')] ?? [];
+        $invoice['member_name'] = $member['name'] ?? 'Member';
+        $invoice['member_email'] = $member['email'] ?? '-';
+
+        return $invoice;
+    }, $store->all('invoices'));
+    usort($payments, static fn (array $a, array $b): int => strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? '')));
+    usort($invoices, static fn (array $a, array $b): int => strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? '')));
+
     return [
         'totals' => $totals,
         'plans' => $store->all('membership_plans'),
-        'payments' => $store->all('payments'),
+        'payments' => $payments,
+        'invoices' => $invoices,
         'trial_policy' => [
             'default_days' => 14,
             'max_extension_days' => 90,
@@ -1209,6 +1613,103 @@ function user_stats_payload(Store $store, string $userId): array
     ];
 }
 
+function deployments_for_project(Store $store, string $projectId): array
+{
+    $deployments = array_values(array_filter($store->all('deployments'), static fn (array $deployment): bool => ($deployment['project_id'] ?? null) === $projectId));
+    usort($deployments, static fn (array $a, array $b): int => strcmp((string) ($b['created_at'] ?? ''), (string) ($a['created_at'] ?? '')));
+
+    return $deployments;
+}
+
+function deployment_provider_name(string $target): string
+{
+    return match ($target) {
+        'preview' => 'DevMatrix Preview',
+        'xampp_local' => 'XAMPP Local',
+        'local_package' => 'Local Static Package',
+        'docker' => 'Docker handoff',
+        'vercel' => 'Vercel handoff',
+        'cloudflare_pages' => 'Cloudflare Pages handoff',
+        'vps' => 'VPS handoff',
+        default => 'Manual handoff',
+    };
+}
+
+function deployment_instructions(string $target, string $deploymentDir): array
+{
+    return match ($target) {
+        'preview' => ['Preview langsung tersedia di member area.', 'Gunakan UI Builder untuk custom ulang sebelum export.'],
+        'xampp_local' => ['File preview dibuat di ' . $deploymentDir, 'Untuk XAMPP Apache, copy folder hasil ZIP ke htdocs jika ingin menjalankan Laravel backend penuh.'],
+        'local_package' => ['Static preview package dibuat di ' . $deploymentDir, 'Download ZIP untuk source backend + frontend lengkap.'],
+        'docker' => ['Build Dockerfile pada fase integration.', 'Gunakan generated README dan .env.example sebagai dasar container.'],
+        'vercel' => ['Deploy frontend folder ke Vercel.', 'Set environment API base URL ke backend Laravel.'],
+        'cloudflare_pages' => ['Deploy frontend folder ke Cloudflare Pages.', 'Set build command npm run build dan output dist.'],
+        'vps' => ['Upload ZIP ke VPS.', 'Jalankan composer install, php artisan migrate --seed, dan konfigurasi web server.'],
+        default => ['Ikuti README hasil generate.'],
+    };
+}
+
+function deployment_preview_html(Store $store, array $deployment): string
+{
+    $project = $store->find('projects', (string) ($deployment['project_id'] ?? '')) ?: [];
+    $schema = $store->latestSchemaForProject((string) ($deployment['project_id'] ?? ''));
+    $schemaJson = (array) ($schema['schema_json'] ?? []);
+    $components = normalize_ui_blueprint((array) ($project['ui_blueprint'] ?? []));
+    if (!$components) {
+        $components = [
+            ['category' => 'header', 'name' => 'App topbar', 'description' => 'Header utama'],
+            ['category' => 'hero', 'name' => 'Product hero', 'description' => 'Hero produk'],
+            ['category' => 'dashboard', 'name' => 'KPI cards', 'description' => 'Metrik utama'],
+            ['category' => 'table', 'name' => 'Data table', 'description' => 'Tabel data'],
+            ['category' => 'footer', 'name' => 'Simple footer', 'description' => 'Footer sederhana'],
+        ];
+    }
+    $entities = (array) ($schemaJson['entities'] ?? []);
+    $name = htmlspecialchars((string) ($project['name'] ?? $schemaJson['app_name'] ?? 'DevMatrix Preview'), ENT_QUOTES, 'UTF-8');
+    $componentHtml = implode('', array_map(static function (array $component): string {
+        $category = htmlspecialchars((string) ($component['category'] ?? 'component'), ENT_QUOTES, 'UTF-8');
+        $name = htmlspecialchars((string) ($component['name'] ?? 'Component'), ENT_QUOTES, 'UTF-8');
+        $description = htmlspecialchars((string) ($component['description'] ?? 'Generated UI block.'), ENT_QUOTES, 'UTF-8');
+
+        return "<article class=\"preview-card\"><span>$category</span><strong>$name</strong><p>$description</p></article>";
+    }, $components));
+    $entityHtml = implode('', array_map(static function (array $entity): string {
+        $label = htmlspecialchars((string) ($entity['label'] ?? $entity['name'] ?? 'Entity'), ENT_QUOTES, 'UTF-8');
+
+        return "<span>$label</span>";
+    }, $entities));
+
+    return <<<HTML
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$name Preview</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#f6f8f9;color:#162126}
+    body{margin:0}
+    .wrap{width:min(1180px,calc(100% - 28px));margin:0 auto;padding:18px 0 44px}
+    .top,.preview-card,.panel{border:1px solid rgba(22,33,38,.1);border-radius:10px;background:rgba(255,255,255,.9);box-shadow:0 18px 48px rgba(22,33,38,.08)}
+    .top{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+    .top span{color:#66757d}.hero{padding:58px 0 30px}.hero b{color:#0f8b8d}.hero h1{font-size:clamp(38px,7vw,76px);line-height:1;margin:8px 0;max-width:850px}.hero p{max-width:680px;color:#66757d;font-size:18px;line-height:1.7}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.preview-card{padding:16px;min-height:118px}.preview-card span{text-transform:uppercase;color:#66757d;font-size:11px;font-weight:800}.preview-card strong{display:block;margin-top:8px}.preview-card p{color:#66757d;line-height:1.5}
+    .panel{margin-top:16px;padding:18px}.entities{display:flex;flex-wrap:wrap;gap:8px}.entities span{border-radius:999px;background:#e8f4f4;color:#0a6b6d;padding:8px 10px;font-weight:700}
+    @media (prefers-color-scheme:dark){:root{background:#080c10;color:#f2f7f7}.top,.preview-card,.panel{background:rgba(16,22,27,.9);border-color:rgba(160,180,190,.16);box-shadow:0 20px 60px rgba(0,0,0,.34)}.top span,.hero p,.preview-card p,.preview-card span{color:#9dafb7}.entities span{background:rgba(43,214,196,.12);color:#8cf0e4}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><strong>$name</strong><span>DevMatrix live preview</span></header>
+    <section class="hero"><b>One-click preview</b><h1>Website hasil generate siap dilihat dan dikustomisasi.</h1><p>Preview ini dibuat dari UI blueprint, schema, dan teknologi yang dipilih di member area sebelum export/deploy final.</p></section>
+    <section class="grid">$componentHtml</section>
+    <section class="panel"><h2>Data model</h2><div class="entities">$entityHtml</div></section>
+  </main>
+</body>
+</html>
+HTML;
+}
+
 function schema_validation_payload(SchemaValidator $validator, array $schema): array
 {
     $result = $validator->validate($schema);
@@ -1271,6 +1772,7 @@ function project_detail(Store $store, array $project): array
     $decorated = decorate_project($store, $project);
     $decorated['schemas'] = $store->schemasForProject((string) $project['id']);
     $decorated['generations'] = $store->generationsForProject((string) $project['id']);
+    $decorated['deployments'] = deployments_for_project($store, (string) $project['id']);
 
     return $decorated;
 }
@@ -1294,6 +1796,16 @@ function require_schema(Store $store, array $user, string $schemaId): array
     require_project($store, $user, (string) $schema['project_id']);
 
     return $schema;
+}
+
+function require_deployment(Store $store, array $user, string $deploymentId): array
+{
+    $deployment = $store->find('deployments', $deploymentId);
+    if (!$deployment || ($deployment['user_id'] ?? null) !== $user['id']) {
+        ApiResponse::error('FORBIDDEN', 'Deployment tidak ditemukan.', [], 403);
+    }
+
+    return $deployment;
 }
 
 function require_generation(Store $store, array $user, string $generationId): array

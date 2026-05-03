@@ -2,3 +2,7 @@
 node_modules/
 *.zip
 devmatrix-upload/
+storage/deployments/*
+storage/generated/*
+!storage/generated/5a8036b9-e11c-4bfb-986b-1678dea5413f/
+!storage/generated/5a8036b9-e11c-4bfb-986b-1678dea5413f/**

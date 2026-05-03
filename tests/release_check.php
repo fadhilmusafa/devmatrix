@@ -13,9 +13,10 @@ $required = [
     'project-schema-v1.schema.json',
     'fixtures/golden-cases/golden-cases.json',
     'README_APP.md',
-    '80_PERCENT_STATUS.md',
-    '90_PERCENT_LAUNCH_PROGRESS.md',
+    'Dockerfile',
+    'railway.json',
     '100_PERCENT_XAMPP_LAUNCH_STATUS.md',
+    'FLOW_AUDIT_ADMIN_MEMBER_SEPARATION.md',
     'INDUSTRY_TECH_ROADMAP_2026.md',
 ];
 
@@ -28,6 +29,8 @@ $checks = [
     'storage_writable' => is_writable(DMX_STORAGE),
     'generated_exists' => is_dir(DMX_GENERATED),
     'generated_writable' => is_writable(DMX_GENERATED),
+    'deployments_exists' => is_dir(DMX_DEPLOYMENTS),
+    'deployments_writable' => is_writable(DMX_DEPLOYMENTS),
     'zip_extension' => extension_loaded('zip'),
     'json_extension' => extension_loaded('json'),
     'openssl_extension' => extension_loaded('openssl'),
